@@ -5,9 +5,11 @@
 # python -c "import torch; print('CUDA Available:', torch.cuda.is_available()); print('Device Name:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'None')"
 
 
+# Benchmark (benchmark/run_benchmark.py) needs torch with CUDA (>= 2.1) plus the packages below.
 numpy>=1.24.0
 pandas>=2.0.0
 pyyaml>=6.0
 matplotlib>=3.7.0
 scikit-learn>=1.2.0
+scipy>=1.10.0
 lumapi

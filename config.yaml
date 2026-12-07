@@ -35,4 +35,39 @@ metavit:
   n_cycles: 4
   warmup_epochs: 30
   recon_weight: 1.0
-  param_weight: 0.5     # 0.1 থেকে 0.5 -- diversity-কে explicitly reward করার জন্য
+  param_weight: 0.5     # weight of the parameter anchor in the tandem loss
+
+# ---------------------------------------------------------------- benchmark pipeline
+# Read by benchmark/*.py. Fixed BEFORE any test result is seen: do not tune these on test numbers.
+benchmark:
+  n_samples: 11000              # first N rows of the sweep CSV are frozen into a snapshot
+  split: [0.80, 0.10, 0.10]     # train / val / test
+  split_seed: 42
+  seeds: [42, 1, 2, 3, 4]       # every deep model is trained once per seed
+  primary_seed: 42              # this seed gives the frozen surrogate for tandem training
+  forward_models: [mlp, resmlp, cnn, specvit]
+  inverse_models: [direct_mlp, direct_cnn, direct_metavit, tandem_mlp, tandem_cnn, tandem_metavit,
+                   tandem_metavit_no_anchor, tandem_metavit_no_warmup, mdn, cvae]
+  proposed_forward: specvit
+  proposed_inverse: tandem_metavit
+  weight_decay: 0.0001
+  # SGDR restarts (T0 from specvit / metavit, T_mult 2). 5 cycles = 50+100+200+400+800 = 1550 epochs,
+  # the run always ends at the bottom of a cycle. Tandem modes add their warm-up epochs on top.
+  forward_cycles: 5
+  inverse_cycles: 5
+  screen_candidates: 16         # MDN / cVAE candidates screened through the surrogate
+  noise_levels: [0.0, 0.005, 0.01, 0.02, 0.05]   # absolute reflectance noise added to test spectra
+  bootstrap: 1000
+  latency_repeats: 200
+  data_efficiency:
+    fractions: [0.10, 0.25, 0.50]   # of the training split; 1.0 is taken from the main run
+    seeds: [42, 1, 2]
+    models: [mlp, resmlp, cnn, specvit]
+  gp_max_train: 4000            # Gaussian process is O(n^3): fitted on this many training samples
+  fdtd:
+    fsp_file: "Silicon-on-MgF2-Metasurface.fsp"   # the sweep project; s8 works on a copy and never changes it
+    n_targets: 50               # test spectra spread evenly over the resonance range
+    models: [tandem_metavit, direct_metavit, tandem_mlp, mdn_screened]
+    sanity_samples: 3           # test geometries re-simulated first; must reproduce the stored spectra
+    sanity_min_R2: 0.99
+    push_every: 20              # intermediate push after this many simulations
