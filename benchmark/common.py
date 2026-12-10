@@ -3,7 +3,7 @@
 
 Every stage script imports this module. Nothing here starts a long job.
 
-Modes (environment variable BENCH_MODE, set by run_benchmark.py):
+Modes (environment variable BENCH_MODE, set by pipeline.py):
     full    the real benchmark, results in benchmark/results/
     smoke   a few minutes on a small subset with tiny epochs, results in benchmark/_smoke/ (never pushed)
 """
@@ -72,7 +72,7 @@ def rule():
 
 
 def fail(msg):
-    """Stops the stage with a clear message. run_benchmark.py then stops the whole pipeline."""
+    """Stops the stage with a clear message. pipeline.py then stops the whole run."""
     say("ERROR", msg)
     sys.exit(1)
 
