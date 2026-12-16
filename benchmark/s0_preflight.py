@@ -60,6 +60,7 @@ def main():
 
     # ---- config
     sub(f"seeds {SEEDS} | primary {PRIMARY_SEED} | forward epochs {FWD_EPOCHS} | inverse epochs {INV_EPOCHS} | batch {BATCH}")
+    sub(f"forward tuning grid: {len(forward_grid())} settings per model | tandem surrogate: {B['tandem_surrogate']}")
     sub(f"forward models: {', '.join(B['forward_models'])}")
     sub(f"inverse models: {', '.join(B['inverse_models'])}")
     if abs(sum(B["split"]) - 1.0) > 1e-6:

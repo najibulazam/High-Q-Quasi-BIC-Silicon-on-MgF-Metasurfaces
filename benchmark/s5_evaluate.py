@@ -8,8 +8,8 @@ mean +- s.d. over seeds, 95% bootstrap CI for the primary seed, parameters, FLOP
 
 Inverse models: geometry accuracy and the spectrum of the predicted geometry. That spectrum is computed by
 three forward "oracles", because a tandem network is trained against one surrogate and would be favoured by it:
-    surrogate   proposed forward model, primary seed (the one used in tandem training)
-    seed_twin   proposed forward model, another seed (same architecture, independent training)
+    surrogate   tandem surrogate (chosen at the end of s3), primary seed (the one used in tandem training)
+    seed_twin   same architecture as the surrogate, another seed (independent training)
     referee     best other forward architecture, primary seed, chosen on VALIDATION loss
 The oracle floor (true geometry through each oracle) shows how much error the oracle itself adds.
 Also: surrogate-screened MDN / cVAE candidates, robustness to noise on the target spectrum, and paired
@@ -120,7 +120,7 @@ def evaluate_forward(data, device):
 
 # ---------------------------------------------------------------- inverse
 def pick_oracles(data, device):
-    prop = B["proposed_forward"]
+    prop = surrogate_arch()
     oracles = {"surrogate": (prop, PRIMARY_SEED)}
     twin = [s for s in SEEDS if s != PRIMARY_SEED]
     if twin:

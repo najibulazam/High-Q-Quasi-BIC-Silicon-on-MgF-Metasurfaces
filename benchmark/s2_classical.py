@@ -10,7 +10,10 @@ Forward (geometry -> spectrum). The spectrum is compressed with PCA fitted on th
     random_forest   random forest
     extra_trees     extremely randomised trees
     gbrt            histogram gradient boosting, one model per PCA score
-    gp              Gaussian process, ARD RBF kernel (fitted on at most benchmark.gp_max_train samples)
+    gp              Gaussian process, ARD Matern 5/2 kernel (fitted on at most benchmark.gp_max_train samples).
+                    All PCA scores share one scale (not normalised one by one) and the length-scale lower bound is
+                    tuned on validation: otherwise the marginal likelihood falls into a white-noise solution
+                    (length scales ~0.02, validation R2 ~0.06 on this data).
 
 Inverse (spectrum -> geometry):
     knn_lookup      geometry of the nearest training spectrum (a look-up table)
@@ -33,10 +36,26 @@ def time_predict(fn, x):
     return y, 1000 * (time.perf_counter() - t) / len(x)
 
 
+class SharedScale:
+    """Centres every output and divides all of them by ONE common scale, so the large PCA scores dominate the fit."""
+
+    def __init__(self, model):
+        self.model = model
+
+    def fit(self, X, Z):
+        self.mu, self.sd = Z.mean(0), float(Z.std())
+        self.model.fit(X, (Z - self.mu) / self.sd)
+        self.kernel_ = self.model.kernel_
+        return self
+
+    def predict(self, X):
+        return self.model.predict(X) * self.sd + self.mu
+
+
 def forward_candidates(seed):
     from sklearn.ensemble import ExtraTreesRegressor, HistGradientBoostingRegressor, RandomForestRegressor
     from sklearn.gaussian_process import GaussianProcessRegressor
-    from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
+    from sklearn.gaussian_process.kernels import ConstantKernel, Matern, WhiteKernel
     from sklearn.linear_model import Ridge
     from sklearn.multioutput import MultiOutputRegressor
     from sklearn.neighbors import KNeighborsRegressor
@@ -46,10 +65,10 @@ def forward_candidates(seed):
     def poly(deg, alpha):
         return make_pipeline(PolynomialFeatures(deg), StandardScaler(), Ridge(alpha=alpha))
 
-    def gp():
-        k = ConstantKernel(1.0, (1e-3, 1e3)) * RBF(length_scale=np.ones(5), length_scale_bounds=(1e-2, 1e2)) \
-            + WhiteKernel(1e-4, (1e-8, 1e-1))
-        return GaussianProcessRegressor(kernel=k, normalize_y=True, n_restarts_optimizer=0, random_state=seed)
+    def gp(lb):
+        k = ConstantKernel(1.0, (1e-3, 1e3)) * Matern(length_scale=2.0 * np.ones(5), length_scale_bounds=(lb, 1e2), nu=2.5) \
+            + WhiteKernel(1e-4, (1e-8, 1.0))
+        return SharedScale(GaussianProcessRegressor(kernel=k, normalize_y=False, n_restarts_optimizer=0, random_state=seed))
 
     return {
         "poly_ridge": [({"degree": d, "alpha": a}, lambda d=d, a=a: poly(d, a)) for d, a in itertools.product([2, 3, 4, 5], [1e-6, 1e-4, 1e-2])],
@@ -64,7 +83,7 @@ def forward_candidates(seed):
                   lambda lr=lr: MultiOutputRegressor(HistGradientBoostingRegressor(learning_rate=lr, max_iter=500, early_stopping=False,
                                                                                    random_state=seed), n_jobs=-1))
                  for lr in [0.05, 0.1]],
-        "gp": [({"kernel": "C*RBF(ARD)+White"}, gp)],
+        "gp": [({"kernel": "C*Matern52(ARD)+White", "length_scale_min": lb}, lambda lb=lb: gp(lb)) for lb in [0.1, 0.3]],
     }
 
 

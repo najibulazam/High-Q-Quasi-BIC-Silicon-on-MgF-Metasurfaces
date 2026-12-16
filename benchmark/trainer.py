@@ -1,8 +1,10 @@
 # benchmark/trainer.py
 """One training loop for every deep model, so that all models get the same optimiser, schedule and budget.
 
-Forward models : Adam (lr from config.specvit), weight decay, SGDR (T0, T_mult 2), MSE on normalised spectra.
-Inverse models : Adam (lr from config.metavit), same SGDR, loss depends on the mode:
+Forward models : AdamW, linear warm-up then one cosine decay to lr/1000, MSE on normalised spectra.
+                 Learning rate, Fourier input encoding and dropout come from the tuning grid (benchmark.forward_tuning);
+                 a finished run is reused only when its recipe is identical.
+Inverse models : Adam (lr from config.metavit), SGDR (T0, T_mult 2), loss depends on the mode:
     direct      MSE on standardised geometry only
     tandem      warm-up on geometry, then ||S(g_hat) - s||^2 + w * ||g_hat - g||^2 through the frozen surrogate S
     no_anchor   tandem without the geometry term after warm-up
@@ -23,6 +25,18 @@ def _sgdr(opt, T0):
     return torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(opt, T_0=T0, T_mult=2, eta_min=1e-6)
 
 
+def _warmup_cosine(opt, epochs, warmup, floor=1e-3):
+    import math
+    import torch
+
+    def f(e):
+        if e < warmup:
+            return (e + 1) / warmup
+        t = (e - warmup) / max(1, epochs - warmup)
+        return floor + (1 - floor) * 0.5 * (1 + math.cos(math.pi * min(t, 1.0)))
+    return torch.optim.lr_scheduler.LambdaLR(opt, f)
+
+
 def _batches(n, bs, gen, device, shuffle=True):
     import torch
     idx = torch.randperm(n, generator=gen).to(device) if shuffle else torch.arange(n, device=device)
@@ -35,27 +49,35 @@ def _check(loss, name, epoch):
         fail(f"{name}: loss became {loss} at epoch {epoch}. Training diverged.")
 
 
-def train_forward(name, seed, frac=1.0):
-    """Trains forward model `name`; returns the done-record. Skips if already finished."""
+def train_forward(name, seed, frac=1.0, cfg=None, tag=None):
+    """Trains forward model `name` with setting `cfg` (default: the tuned setting); returns the done-record.
+    Skips the run if it already finished with the same recipe. `tag` names tuning runs."""
     import torch
-    tag = tag_name(name, seed, frac)
-    done = done_path(name, seed, frac)
-    if os.path.exists(done) and os.path.exists(ckpt_path(name, seed, frac)):
-        say("SKIP", f"{tag} already trained")
-        return load_json(done)
+    cfg = cfg if cfg is not None else forward_cfg(name)
+    recipe = forward_recipe(cfg)
+    tag = tag or tag_name(name, seed, frac)
+    done = os.path.join(DIR_HIST, tag + ".done.json")
+    ckpt = os.path.join(DIR_CKPT, tag + ".pth")
+    if os.path.exists(done) and os.path.exists(ckpt):
+        old = load_json(done)
+        if old.get("recipe") == recipe:
+            say("SKIP", f"{tag} already trained ({cfg_name(cfg)})")
+            return old
+        say("RESUME", f"{tag} was trained with another recipe, training again")
 
     set_seed(seed)
     device = get_device()
     data = Data(train_frac=frac)
     Gtr, Ytr = data.tensors("train", device)
     Gva, Yva = data.tensors("val", device)
-    model = build_forward(name, device)
+    model = build_forward(name, device, cfg)
     npar = n_params(model)
     epochs = FWD_EPOCHS
-    say("TRAIN", f"{CLR_BOLD}{tag}{CLR_RESET} | {epochs} epochs | {npar:,} params | train {len(Gtr)} | val {len(Gva)} | {device}")
+    say("TRAIN", f"{CLR_BOLD}{tag}{CLR_RESET} | {cfg_name(cfg)} | {epochs} epochs | {npar:,} params | "
+                 f"train {len(Gtr)} | val {len(Gva)} | {device}")
 
-    opt = torch.optim.Adam(model.parameters(), lr=FWD_LR, weight_decay=B["weight_decay"])
-    sch = _sgdr(opt, FWD_T0)
+    opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=B["weight_decay"])
+    sch = _warmup_cosine(opt, epochs, FWD_WARMUP)
     gen = torch.Generator().manual_seed(seed)
     mse = torch.nn.MSELoss()
     best, best_epoch, t0 = float("inf"), -1, time.time()
@@ -74,7 +96,7 @@ def train_forward(name, seed, frac=1.0):
                 tl += loss.item() * len(b)
             tl /= len(Gtr)
             _check(tl, tag, epoch + 1)
-            sch.step(epoch + 1)
+            sch.step()
 
             model.eval()
             with torch.no_grad():
@@ -87,14 +109,14 @@ def train_forward(name, seed, frac=1.0):
             w.writerow([epoch + 1, f"{tl:.6e}", f"{vl:.6e}", f"{r2:.6f}", f"{pk:.4f}", f"{opt.param_groups[0]['lr']:.3e}"])
             if vl < best:
                 best, best_epoch = vl, epoch + 1
-                torch.save(model.state_dict(), ckpt_path(name, seed, frac))
-            if (epoch + 1) % 50 == 0 or epoch == 0 or epoch + 1 == epochs:
+                torch.save(model.state_dict(), ckpt)
+            if (epoch + 1) % 100 == 0 or epoch == 0 or epoch + 1 == epochs:
                 hf.flush()
                 sub(f"epoch {epoch + 1:>5}/{epochs} | train {tl:.5f} | val {vl:.5f} | val R2 {r2:.4f} | peak {pk:.2f} pts | "
                     f"best {best:.5f} @ {best_epoch} | {fmt_time(time.time() - t0)}")
 
-    rec = {"model": name, "kind": "forward", "seed": seed, "train_frac": frac, "n_train": int(len(Gtr)),
-           "best_val_loss": best, "best_epoch": best_epoch, "epochs": epochs, "n_params": npar,
+    rec = {"model": name, "kind": "forward", "tag": tag, "seed": seed, "train_frac": frac, "n_train": int(len(Gtr)),
+           "recipe": recipe, "best_val_loss": best, "best_epoch": best_epoch, "epochs": epochs, "n_params": npar,
            "train_seconds": time.time() - t0, "device": str(device)}
     save_json(done, rec)
     say("DONE", f"{tag}: best val {best:.6f} at epoch {best_epoch} ({fmt_time(time.time() - t0)})")

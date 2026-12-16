@@ -1,6 +1,7 @@
 # models/specvit.py
 # Forward surrogate: 5 geometry parameters -> reflection spectrum.
 # One token per geometry parameter plus a CLS token, pre-norm Transformer encoder, MLP head.
+# Optional Fourier-feature token embedding (fourier=True).
 import torch
 import torch.nn as nn
 
@@ -30,11 +31,17 @@ class SpecViTEncoderLayer(nn.Module):
 
 class SpecViT(nn.Module):
     def __init__(self, num_parameters=5, spectrum_points=1000, embed_dim=96, num_heads=8, depth=6,
-                 dim_feedforward=192, dropout=0.1, head_hidden=256):
+                 dim_feedforward=192, dropout=0.1, head_hidden=256, fourier=False):
         super().__init__()
         self.num_parameters = num_parameters
         self.spectrum_points = spectrum_points
-        self.input_projection = nn.Linear(1, embed_dim)
+        # fourier=True: each parameter token is embedded from its multi-scale sinusoidal features
+        # (models.baselines.FourierEncoding) instead of from the bare value.
+        self.enc = None
+        if fourier:
+            from models.baselines import FourierEncoding
+            self.enc = FourierEncoding()
+        self.input_projection = nn.Linear(self.enc.dim if fourier else 1, embed_dim)
         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
         self.pos_embedding = nn.Parameter(torch.zeros(1, num_parameters + 1, embed_dim))
         nn.init.normal_(self.cls_token, std=0.02)
@@ -51,7 +58,7 @@ class SpecViT(nn.Module):
         )
 
     def forward(self, x):
-        x = self.input_projection(x.unsqueeze(-1))
+        x = self.input_projection(self.enc(x, per_token=True) if self.enc is not None else x.unsqueeze(-1))
         cls = self.cls_token.expand(x.shape[0], -1, -1)
         x = torch.cat((cls, x), dim=1) + self.pos_embedding
         for layer in self.layers:

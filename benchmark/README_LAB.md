@@ -16,9 +16,9 @@ python benchmark/run5_fdtd.py
 | Run | কাজ | আনুমানিক সময় |
 |---|---|---|
 | run1 | preflight, smoke test, ডাটা snapshot আর 80/10/10 split লক, classical ML (ridge, k-NN, RF, extra trees, boosting, GP, k-NN lookup) | 30-60 মিনিট |
-| run2 | forward মডেল: MLP, ResMLP, 1D-CNN, SpecViT, প্রতিটা 5 seed-এ | 2-4 ঘণ্টা |
+| run2 | forward মডেল: MLP, ResMLP, 1D-CNN, SpecViT। প্রথমে প্রতিটা মডেলের 4টা setting validation-এ tuning, তারপর বাছাই করা setting দিয়ে বাকি 4 seed। শেষে tandem-এর surrogate বাছাই | 7-9 ঘণ্টা |
 | run3 | inverse মডেল: direct আর tandem (MLP, CNN, MetaViT), MDN, cVAE, দুটো ablation, প্রতিটা 5 seed-এ | 8-12 ঘণ্টা |
-| run4 | test সেটে মূল্যায়ন, data efficiency (10/25/50% ডাটা), রিপোর্ট | 1.5-3 ঘণ্টা |
+| run4 | test সেটে মূল্যায়ন, data efficiency (10/25/50% ডাটা), রিপোর্ট | 3-4.5 ঘণ্টা |
 | run5 | Lumerical FDTD যাচাই: 50 target x 4 মডেল (প্রায় 200 simulation), তারপর চূড়ান্ত রিপোর্ট | sweep-এর হার (~2 মিনিট/simulation) ধরলে প্রায় 7 ঘণ্টা |
 
 সময়গুলো অনুমান। প্রথম run-এর লগ দেখে আসল হিসাব পাওয়া যাবে।
@@ -28,9 +28,13 @@ python benchmark/run5_fdtd.py
 - আগের run শেষ না হলে পরের run শুরুই হবে না, সাথে সাথে বলে দেবে।
 - কোনো run-এ এরর হলে শুধু সেটাই আবার চালাতে হবে। আগের run-গুলোর কাজ নষ্ট হয় না।
 
-## Epoch
+## Epoch আর tuning
 
-সব deep মডেল 1550 epoch পায় (SGDR, ৫টা পূর্ণ cycle: 50+100+200+400+800)। প্রতিটা cycle-এর শেষে learning rate সর্বনিম্নে নামে। Tandem মডেল এর উপর আরও 30 epoch warm-up পায়। সব মডেলের জন্য একই নিয়ম, আর সেরা checkpoint বাছাই হয় validation loss দেখে।
+- Forward মডেল: 3000 epoch, AdamW। প্রথম 90 epoch warm-up, তারপর একটা লম্বা cosine decay, মাঝে কোনো restart নেই।
+- প্রতিটা forward মডেল একই 4টা setting পায়: learning rate 1e-3 বা 3e-4, আর Fourier input encoding চালু বা বন্ধ। Dropout 0। Validation loss দেখে সেরা setting বাছাই হয়। Test সেট এই বাছাইয়ে কখনো ব্যবহার হয় না।
+- Tandem-এর surrogate বাছাই হয় নিজে থেকে: যে forward মডেলের 5 seed-এর গড় validation loss সবচেয়ে কম, সেটা। SpecViT-ই রাখতে চাইলে config-এ `tandem_surrogate: specvit` দিন।
+- Inverse মডেল: 1550 epoch (SGDR, ৫টা পূর্ণ cycle: 50+100+200+400+800)। Tandem মডেল এর উপর আরও 30 epoch warm-up পায়।
+- সেরা checkpoint সবসময় বাছাই হয় validation loss দেখে।
 
 ## শুরুর আগে
 

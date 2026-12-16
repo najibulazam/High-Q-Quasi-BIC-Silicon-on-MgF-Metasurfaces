@@ -50,10 +50,17 @@ benchmark:
                    tandem_metavit_no_anchor, tandem_metavit_no_warmup, mdn, cvae]
   proposed_forward: specvit
   proposed_inverse: tandem_metavit
+  tandem_surrogate: auto        # forward model behind every tandem network: auto = lowest mean validation loss over seeds
   weight_decay: 0.0001
-  # SGDR restarts (T0 from specvit / metavit, T_mult 2). 5 cycles = 50+100+200+400+800 = 1550 epochs,
+  # forward models: AdamW, linear warm-up, then one cosine decay to lr/1000 (no restarts)
+  forward_epochs: 3000
+  forward_warmup_frac: 0.03
+  forward_tuning:               # the same grid for every forward model, primary seed, selected on validation loss
+    lr: [0.001, 0.0003]
+    fourier: [false, true]      # Fourier-feature encoding of the geometry input
+    dropout: [0.0]
+  # inverse models: SGDR restarts (T0 from metavit, T_mult 2). 5 cycles = 50+100+200+400+800 = 1550 epochs,
   # the run always ends at the bottom of a cycle. Tandem modes add their warm-up epochs on top.
-  forward_cycles: 5
   inverse_cycles: 5
   screen_candidates: 16         # MDN / cVAE candidates screened through the surrogate
   noise_levels: [0.0, 0.005, 0.01, 0.02, 0.05]   # absolute reflectance noise added to test spectra

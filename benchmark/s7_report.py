@@ -447,6 +447,18 @@ def training_curves():
     savefig(fig, "fig_training_curves")
 
 
+def tuning_part(md):
+    sel = load_json(SELECTED_FILE)
+    md.append("## Forward-model tuning (validation split, primary seed)\n")
+    rows = []
+    for m in B["forward_models"]:
+        e = sel["models"][m]
+        for r in e["grid"]:
+            rows.append([FORWARD_LABELS[m], f"{r['cfg']['lr']:.0e}", "on" if r["cfg"]["fourier"] else "off", f"{r['cfg']['dropout']:.2f}",
+                         f"{r['best_val_loss']:.5f}", str(r["best_epoch"]), "selected" if r["tag"] == e["tag"] else ""])
+    md.append(write_table("forward_tuning", ["Model", "lr", "Fourier", "dropout", "val loss", "best epoch", ""], rows) + "\n")
+
+
 def main():
     banner("[REPORT] Benchmark tables and figures")
     for p in glob.glob(os.path.join(OUT, "*")):
@@ -463,10 +475,14 @@ def main():
               f"split train / val / test = {s['n_train']} / {s['n_val']} / {s['n_test']} (seed {s['split_seed']}).\n"
               f"- Resonance {a['peak_wl_um']['min']:.3f} - {a['peak_wl_um']['max']:.3f} um, peak R median {a['peak_R']['median']:.3f}, "
               f"Q median {a['Q']['median']:.1f} ({a['Q']['min']:.1f} - {a['Q']['max']:.1f}).\n"
-              f"- Deep models: seeds {SEEDS}; forward {FWD_EPOCHS} epochs, inverse {INV_EPOCHS} epochs (+ {INV_WARMUP} warm-up epochs for "
-              f"tandem modes), Adam + SGDR, "
-              f"batch {BATCH}, best checkpoint on validation loss. Same recipe for every architecture.\n"
+              f"- Deep models: seeds {SEEDS}, batch {BATCH}, best checkpoint on validation loss.\n"
+              f"- Forward models: {FWD_EPOCHS} epochs, AdamW, {FWD_WARMUP} warm-up epochs then cosine decay. Every model got the same "
+              f"tuning grid ({len(forward_grid())} settings: learning rate x Fourier input encoding x dropout), primary seed, "
+              f"selected on validation loss; table below.\n"
+              f"- Inverse models: {INV_EPOCHS} epochs (+ {INV_WARMUP} warm-up epochs for tandem modes), Adam + SGDR. "
+              f"Tandem surrogate: {FORWARD_LABELS.get(surrogate_arch(), surrogate_arch())} ({load_json(SURROGATE_FILE)['rule']}).\n"
               f"- Hardware: {env.get('gpu', 'n/a')}, torch {env.get('torch', 'n/a')}, git {str(env.get('git_commit', 'n/a'))[:8]}.\n")
+    tuning_part(md)
     forward_part(md)
     inverse_part(md)
     efficiency_part(md)

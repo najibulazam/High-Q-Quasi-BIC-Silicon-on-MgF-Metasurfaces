@@ -4,7 +4,7 @@
     python benchmark/s4_train_inverse.py
     python benchmark/s4_train_inverse.py --model tandem_metavit --seed 42      # one run only
 
-All tandem networks are trained through the SAME frozen surrogate (proposed forward model, primary seed),
+All tandem networks are trained through the SAME frozen surrogate (forward model chosen at the end of s3, primary seed),
 so the only difference between them is the inverse architecture or the loss.
 """
 import argparse
@@ -19,8 +19,9 @@ def main():
     ap.add_argument("--seed", type=int)
     a = ap.parse_args()
     banner("[INVERSE] Inverse-model training")
-    if not os.path.exists(ckpt_path(B["proposed_forward"], PRIMARY_SEED)):
+    if not os.path.exists(ckpt_path(surrogate_arch(), PRIMARY_SEED)):
         fail("the frozen surrogate is missing: run s3_train_forward.py first")
+    say("CONFIG", f"tandem surrogate: {surrogate_arch()} (seed {PRIMARY_SEED})")
 
     jobs = [(B["proposed_inverse"], PRIMARY_SEED)]
     for seed in SEEDS:

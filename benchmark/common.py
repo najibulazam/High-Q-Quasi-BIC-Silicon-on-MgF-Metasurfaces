@@ -88,10 +88,13 @@ SMOKE = MODE == "smoke"
 B = dict(CONFIG["benchmark"])
 B["data_efficiency"] = dict(B["data_efficiency"])
 
-# training schedules (same as the original SpecViT / MetaViT recipes)
+# training schedules
+#   forward: AdamW, linear warm-up then one cosine decay (no restarts), settings tuned per model on validation
+#   inverse: the original MetaViT recipe (Adam, SGDR T0 / T_mult 2)
 SC = CONFIG["specvit"]
 MC = CONFIG["metavit"]
-FWD_T0, FWD_CYCLES, FWD_LR = SC["scheduler_T0"], B.get("forward_cycles", SC["n_cycles"]), SC["learning_rate"]
+FWD_EPOCHS = int(B["forward_epochs"])
+FWD_WARMUP = max(1, int(round(B["forward_warmup_frac"] * FWD_EPOCHS)))
 INV_T0, INV_CYCLES, INV_LR = MC["scheduler_T0"], B.get("inverse_cycles", MC["n_cycles"]), MC["learning_rate"]
 INV_WARMUP = MC["warmup_epochs"]
 BATCH = CONFIG["dataset"]["batch_size"]
@@ -99,13 +102,12 @@ BATCH = CONFIG["dataset"]["batch_size"]
 if SMOKE:
     B.update(n_samples=600, seeds=[42, 1], bootstrap=50, latency_repeats=5, gp_max_train=200, screen_candidates=4)
     B["data_efficiency"].update(fractions=[0.5], seeds=[42])
-    FWD_T0, FWD_CYCLES, INV_T0, INV_CYCLES, INV_WARMUP = 2, 2, 2, 2, 2
+    FWD_EPOCHS, FWD_WARMUP, INV_T0, INV_CYCLES, INV_WARMUP = 4, 1, 2, 2, 2
 
 SEEDS = list(B["seeds"])
 PRIMARY_SEED = B["primary_seed"]
 if PRIMARY_SEED not in SEEDS:
     fail("benchmark.primary_seed must be one of benchmark.seeds")
-FWD_EPOCHS = sum(FWD_T0 * 2 ** i for i in range(FWD_CYCLES))
 INV_EPOCHS = sum(INV_T0 * 2 ** i for i in range(INV_CYCLES))
 
 CSV_PATH = os.path.join(ROOT, CONFIG["dataset"]["output_csv"])
@@ -129,10 +131,11 @@ DIR_EFF = os.path.join(RES, "data_efficiency")
 DIR_REPORT = os.path.join(RES, "report")
 DIR_PRED = os.path.join(DIR_CKPT, "predictions")
 DIR_FDTD = os.path.join(RES, "fdtd")
+DIR_TUNE = os.path.join(RES, "tuning")            # forward-model settings chosen on validation, tandem surrogate
 DIR_STATE = os.path.join(RES, "state")           # one marker per finished stage, written by pipeline.py
 DIR_FDTD_WORK = os.path.join(BASE, "fdtd_work")  # private copy of the .fsp, not committed
 DIR_LOGS = os.path.join(HERE, "logs")
-for d in (RES, DIR_DATA, DIR_CKPT, DIR_SPLIT, DIR_HIST, DIR_CLASSIC, DIR_EVAL, DIR_EFF, DIR_REPORT, DIR_PRED, DIR_FDTD, DIR_STATE):
+for d in (RES, DIR_DATA, DIR_CKPT, DIR_SPLIT, DIR_HIST, DIR_CLASSIC, DIR_EVAL, DIR_EFF, DIR_REPORT, DIR_PRED, DIR_FDTD, DIR_STATE, DIR_TUNE):
     os.makedirs(d, exist_ok=True)
 
 SNAPSHOT = os.path.join(DIR_DATA, "snapshot.npz")
@@ -317,20 +320,64 @@ if not set(B["data_efficiency"]["seeds"]) <= set(SEEDS) or not set(B["data_effic
     fail("data_efficiency seeds / models must be subsets of benchmark.seeds / forward_models (the 100% point is reused)")
 if B["proposed_forward"] not in B["forward_models"] or B["proposed_inverse"] not in B["inverse_models"]:
     fail("proposed models must be listed in forward_models / inverse_models")
+if B["tandem_surrogate"] != "auto" and B["tandem_surrogate"] not in B["forward_models"]:
+    fail("benchmark.tandem_surrogate must be 'auto' or one of benchmark.forward_models")
 
 
-def build_forward(name, device):
+# ---------------------------------------------------------------- forward settings (tuned on validation)
+def forward_grid():
+    """Every forward model gets the same tuning grid (same budget), selected on validation loss."""
+    import itertools
+    T = B["forward_tuning"]
+    return [{"lr": float(lr), "fourier": bool(fo), "dropout": float(dr)}
+            for lr, fo, dr in itertools.product(T["lr"], T["fourier"], T["dropout"])]
+
+
+def cfg_name(cfg):
+    return f"lr {cfg['lr']:.0e} | fourier {'on' if cfg['fourier'] else 'off'} | dropout {cfg['dropout']}"
+
+
+def forward_recipe(cfg):
+    """Everything that defines a forward training run. A finished run is reused only if its recipe is identical."""
+    return {"optimizer": "AdamW", "schedule": "linear warm-up + cosine", "epochs": FWD_EPOCHS, "warmup_epochs": FWD_WARMUP,
+            "weight_decay": B["weight_decay"], "batch": BATCH, **cfg}
+
+
+SELECTED_FILE = os.path.join(DIR_TUNE, "forward_selected.json")
+SURROGATE_FILE = os.path.join(DIR_TUNE, "surrogate.json")
+
+
+def forward_cfg(name):
+    """Setting chosen for `name` by the tuning step of s3."""
+    if not os.path.exists(SELECTED_FILE):
+        fail("forward settings not selected yet: run s3_train_forward.py first")
+    sel = load_json(SELECTED_FILE)
+    if name not in sel["models"]:
+        fail(f"no tuned setting for forward model '{name}': run s3_train_forward.py")
+    return sel["models"][name]["cfg"]
+
+
+def surrogate_arch():
+    """Forward architecture used as the frozen surrogate of every tandem network (fixed at the end of s3)."""
+    if not os.path.exists(SURROGATE_FILE):
+        fail("tandem surrogate not chosen yet: run s3_train_forward.py first")
+    return load_json(SURROGATE_FILE)["model"]
+
+
+def build_forward(name, device, cfg=None):
     from models.baselines import CNNForward, MLPForward, ResMLPForward
     from models.specvit import SpecViT
+    cfg = cfg if cfg is not None else forward_cfg(name)
+    kw = {"fourier": cfg["fourier"], "dropout": cfg["dropout"]}
     if name == "specvit":
         m = SpecViT(num_parameters=5, spectrum_points=N_PTS, embed_dim=SC["embed_dim"], num_heads=SC["num_heads"],
-                    depth=SC["depth"], dim_feedforward=SC["dim_feedforward"], head_hidden=SC["head_hidden"])
+                    depth=SC["depth"], dim_feedforward=SC["dim_feedforward"], head_hidden=SC["head_hidden"], **kw)
     elif name == "mlp":
-        m = MLPForward(5, N_PTS)
+        m = MLPForward(5, N_PTS, **kw)
     elif name == "resmlp":
-        m = ResMLPForward(5, N_PTS)
+        m = ResMLPForward(5, N_PTS, **kw)
     elif name == "cnn":
-        m = CNNForward(5, N_PTS)
+        m = CNNForward(5, N_PTS, **kw)
     else:
         raise ValueError(name)
     return m.to(device)
@@ -360,12 +407,16 @@ def tag_name(name, seed, frac=1.0):
     return f"{name}_seed{seed}" if frac >= 1.0 else f"{name}_frac{int(round(frac * 100)):03d}_seed{seed}"
 
 
-def ckpt_path(name, seed, frac=1.0):
-    return os.path.join(DIR_CKPT, tag_name(name, seed, frac) + ".pth")
+def tune_tag(name, k, seed):
+    return f"{name}_tune{k}_seed{seed}"
 
 
-def done_path(name, seed, frac=1.0):
-    return os.path.join(DIR_HIST, tag_name(name, seed, frac) + ".done.json")
+def ckpt_path(name, seed, frac=1.0, tag=None):
+    return os.path.join(DIR_CKPT, (tag or tag_name(name, seed, frac)) + ".pth")
+
+
+def done_path(name, seed, frac=1.0, tag=None):
+    return os.path.join(DIR_HIST, (tag or tag_name(name, seed, frac)) + ".done.json")
 
 
 def load_weights(model, name, seed, device, frac=1.0):
@@ -387,8 +438,8 @@ def load_inverse(name, seed, device):
 
 
 def frozen_surrogate(device):
-    """Primary-seed forward model of the proposed architecture: the frozen surrogate of every tandem network."""
-    m = load_forward(B["proposed_forward"], PRIMARY_SEED, device)
+    """Primary-seed forward model of the surrogate architecture (surrogate_arch): frozen, used by every tandem network."""
+    m = load_forward(surrogate_arch(), PRIMARY_SEED, device)
     for p in m.parameters():
         p.requires_grad = False
     return m

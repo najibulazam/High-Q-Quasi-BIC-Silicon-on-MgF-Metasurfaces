@@ -14,24 +14,51 @@ import torch.nn.functional as F
 
 
 # ============================================================ forward models
+class FourierEncoding(nn.Module):
+    """Multi-scale sinusoidal features of each standardised geometry parameter:
+    x -> [x, sin(f_k x), cos(f_k x)], f_k = base * 2^k, k = 0 .. n_freq - 1 (fixed, not learned).
+    The resonance moves across ~30 line widths inside the sampling box, so the spectrum is a high-frequency
+    function of the geometry; these features let every network represent it without very large weights.
+    Output [B, P, 1 + 2 * n_freq] (per_token=True) or [B, P * (1 + 2 * n_freq)]."""
+
+    def __init__(self, n_freq=6, base=math.pi / 4):
+        super().__init__()
+        self.register_buffer("freqs", base * 2.0 ** torch.arange(n_freq, dtype=torch.float32))
+        self.dim = 1 + 2 * n_freq
+
+    def forward(self, x, per_token=False):
+        a = x.unsqueeze(-1) * self.freqs
+        z = torch.cat([x.unsqueeze(-1), torch.sin(a), torch.cos(a)], dim=-1)
+        return z if per_token else z.flatten(1)
+
+
+def input_layer(num_parameters, fourier):
+    """(encoder, input width) shared by the MLP-type forward models."""
+    if fourier:
+        enc = FourierEncoding()
+        return enc, num_parameters * enc.dim
+    return nn.Identity(), num_parameters
+
+
 class MLPForward(nn.Module):
     """Plain fully connected network (the common baseline in nanophotonic surrogate papers)."""
 
-    def __init__(self, num_parameters=5, spectrum_points=1000, hidden=512, depth=3):
+    def __init__(self, num_parameters=5, spectrum_points=1000, hidden=512, depth=3, fourier=False, dropout=0.0):
         super().__init__()
-        layers, d = [], num_parameters
+        self.enc, d = input_layer(num_parameters, fourier)
+        layers = []
         for _ in range(depth):
-            layers += [nn.Linear(d, hidden), nn.ReLU()]
+            layers += [nn.Linear(d, hidden), nn.ReLU(), nn.Dropout(dropout)]
             d = hidden
         layers.append(nn.Linear(d, spectrum_points))
         self.net = nn.Sequential(*layers)
 
     def forward(self, x):
-        return self.net(x)
+        return self.net(self.enc(x))
 
 
 class ResBlock(nn.Module):
-    def __init__(self, dim, dropout=0.1):
+    def __init__(self, dim, dropout=0.0):
         super().__init__()
         self.norm = nn.LayerNorm(dim)
         self.fc1 = nn.Linear(dim, dim * 2)
@@ -45,36 +72,57 @@ class ResBlock(nn.Module):
 class ResMLPForward(nn.Module):
     """Deeper residual MLP with LayerNorm and GELU (same building blocks as the Transformer, no attention)."""
 
-    def __init__(self, num_parameters=5, spectrum_points=1000, dim=256, blocks=4, dropout=0.1):
+    def __init__(self, num_parameters=5, spectrum_points=1000, dim=256, blocks=4, fourier=False, dropout=0.0):
         super().__init__()
-        self.inp = nn.Linear(num_parameters, dim)
+        self.enc, d = input_layer(num_parameters, fourier)
+        self.inp = nn.Linear(d, dim)
         self.blocks = nn.Sequential(*[ResBlock(dim, dropout) for _ in range(blocks)])
         self.out = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, spectrum_points))
 
     def forward(self, x):
-        return self.out(self.blocks(self.inp(x)))
+        return self.out(self.blocks(self.inp(self.enc(x))))
+
+
+class UpBlock(nn.Module):
+    """x2 upsampling (transposed convolution) and a residual convolution, each followed by BatchNorm and GELU."""
+
+    def __init__(self, cin, cout):
+        super().__init__()
+        self.up = nn.Sequential(nn.ConvTranspose1d(cin, cout, kernel_size=4, stride=2, padding=1), nn.BatchNorm1d(cout), nn.GELU())
+        self.conv = nn.Sequential(nn.Conv1d(cout, cout, kernel_size=5, padding=2), nn.BatchNorm1d(cout), nn.GELU())
+
+    def forward(self, x):
+        x = self.up(x)
+        return x + self.conv(x)
 
 
 class CNNForward(nn.Module):
-    """Fully connected stem followed by a 1D transposed-convolution decoder (x2 upsampling, three times)."""
+    """Fully connected stem followed by a 1D transposed-convolution decoder (x2 upsampling, three times).
+    BatchNorm and Kaiming initialisation keep the geometry signal alive through the decoder; without them the
+    output collapses to the mean spectrum at initialisation and the network never leaves it."""
 
-    def __init__(self, num_parameters=5, spectrum_points=1000, channels=(64, 48, 32), base_len=None):
+    def __init__(self, num_parameters=5, spectrum_points=1000, channels=(64, 48, 32), base_len=None, fourier=False, dropout=0.0):
         super().__init__()
         self.spectrum_points = spectrum_points
         self.base_len = base_len or math.ceil(spectrum_points / 8)
+        self.enc, d = input_layer(num_parameters, fourier)
         c0 = channels[0]
-        self.stem = nn.Sequential(nn.Linear(num_parameters, 128), nn.GELU(), nn.Linear(128, c0 * self.base_len), nn.GELU())
-        ups, cin = [], c0
+        self.stem = nn.Sequential(nn.Linear(d, 128), nn.GELU(), nn.Dropout(dropout), nn.Linear(128, c0 * self.base_len))
+        self.stem_norm = nn.Sequential(nn.BatchNorm1d(c0), nn.GELU())
+        blocks, cin = [], c0
         for cout in channels:
-            ups += [nn.ConvTranspose1d(cin, cout, kernel_size=4, stride=2, padding=1), nn.GELU(),
-                    nn.Conv1d(cout, cout, kernel_size=5, padding=2), nn.GELU()]
+            blocks.append(UpBlock(cin, cout))
             cin = cout
-        self.decoder = nn.Sequential(*ups)
+        self.decoder = nn.Sequential(*blocks)
         self.head = nn.Conv1d(cin, 1, kernel_size=5, padding=2)
         self.c0 = c0
+        for m in self.modules():
+            if isinstance(m, (nn.Conv1d, nn.ConvTranspose1d, nn.Linear)):
+                nn.init.kaiming_normal_(m.weight, nonlinearity="relu")
+                nn.init.zeros_(m.bias)
 
     def forward(self, x):
-        h = self.stem(x).view(x.shape[0], self.c0, self.base_len)
+        h = self.stem_norm(self.stem(self.enc(x)).view(x.shape[0], self.c0, self.base_len))
         y = self.head(self.decoder(h)).squeeze(1)
         return y[:, : self.spectrum_points]
 
