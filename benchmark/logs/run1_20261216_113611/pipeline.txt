@@ -23,3 +23,4 @@ logs: benchmark\logs\run1_20261216_113611
 ########################################################################
 # STAGE s2: classical ML baselines
 ########################################################################
+[OK]     s2 classical ML baselines finished in 7m 44s (run total 0.14 h)
