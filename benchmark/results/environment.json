@@ -1,6 +1,6 @@
 {
   "mode": "full",
-  "time": "2026-12-16 11:48:28",
+  "time": "2026-12-16 13:43:34",
   "python": "3.14.5",
   "platform": "Windows-11-10.0.26300-SP0",
   "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
@@ -17,8 +17,8 @@
   "cuda_version": "13.2",
   "csv": "dataset\\spectral_data.csv",
   "csv_rows": 11000,
-  "free_disk_gb": 587.1,
-  "git_commit": "c293efc76ddbddbe299ed053f5a1a43c55010996",
+  "free_disk_gb": 597.1,
+  "git_commit": "a3e8f912036e68c34db88b9abdc4582439a2b618",
   "git_branch": "main",
   "problems": [],
   "warnings": []

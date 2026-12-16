@@ -1,0 +1,22 @@
+===== 2026-12-16 13:43:34 | mode full | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s0_preflight.py
+========================================================================
+ [PREFLIGHT] Benchmark environment check
+========================================================================
+  |-- numpy       2.5.5
+  |-- pandas      3.1.1
+  |-- sklearn     1.9.1
+  |-- scipy       1.18.1
+  |-- matplotlib  3.11.2
+  |-- yaml        6.0.4
+  |-- torch       2.15.0+cu132
+[OK]      GPU NVIDIA GeForce RTX 5070 Ti (17.1 GB), CUDA 13.2, test forward/backward passed
+  |-- seeds [42, 1, 2, 3, 4] | primary 42 | forward epochs 3000 | inverse epochs 1550 | batch 128
+  |-- forward tuning grid: 4 settings per model | tandem surrogate: auto
+  |-- forward models: mlp, resmlp, cnn, specvit
+  |-- inverse models: direct_mlp, direct_cnn, direct_metavit, tandem_mlp, tandem_cnn, tandem_metavit, tandem_metavit_no_anchor, tandem_metavit_no_warmup, mdn, cvae
+[OK]      dataset: 11000 rows; split already locked, snapshot of 11000 rows is used
+  |-- free disk 597 GB
+  |-- git main @ a3e8f912
+[OK]      git push access works
+[DONE]    all preflight checks passed
+===== exit code 0 after 5s

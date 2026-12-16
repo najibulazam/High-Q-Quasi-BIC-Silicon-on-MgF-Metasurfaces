@@ -1,0 +1,30 @@
+{
+  "run": "run1",
+  "run_id": "run1_20261216_134334",
+  "started": "2026-12-16 13:43:34",
+  "stages_planned": [
+    "s1",
+    "s2"
+  ],
+  "stages": [
+    {
+      "stage": "s0",
+      "title": "preflight",
+      "result": "OK",
+      "seconds": 5
+    },
+    {
+      "stage": "smoke",
+      "result": "OK",
+      "seconds": 24
+    },
+    {
+      "stage": "s1",
+      "title": "data snapshot and split",
+      "result": "OK",
+      "seconds": 0
+    }
+  ],
+  "state": "running",
+  "elapsed_seconds": 30
+}
