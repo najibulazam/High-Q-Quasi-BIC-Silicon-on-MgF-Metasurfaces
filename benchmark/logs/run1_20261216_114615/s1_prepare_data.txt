@@ -1,0 +1,6 @@
+===== 2026-12-16 11:46:43 | mode full | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s1_prepare_data.py
+========================================================================
+ [DATA] Snapshot and locked split
+========================================================================
+[SKIP]    split already locked and snapshot verified (8800/1100/1100)
+===== exit code 0 after 0s
