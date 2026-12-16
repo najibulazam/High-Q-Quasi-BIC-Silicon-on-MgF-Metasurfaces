@@ -31,6 +31,6 @@
       "seconds": 2
     }
   ],
-  "state": "running",
-  "elapsed_seconds": 32
+  "state": "FINISHED",
+  "elapsed_seconds": 35
 }
