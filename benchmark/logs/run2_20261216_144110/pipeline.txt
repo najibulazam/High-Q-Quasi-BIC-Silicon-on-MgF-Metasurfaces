@@ -12,3 +12,10 @@ logs: benchmark\logs\run2_20261216_144110
 ########################################################################
 [SMOKE]  s1 data snapshot and split
 [SMOKE]  s2 classical ML baselines
+[SMOKE]  s3 forward-model training
+[OK]     smoke test passed in 32s, starting the real stages
+
+########################################################################
+# STAGE s3: forward-model training
+########################################################################
+[OK]     s3 forward-model training finished in 463m 16s (run total 7.73 h)
