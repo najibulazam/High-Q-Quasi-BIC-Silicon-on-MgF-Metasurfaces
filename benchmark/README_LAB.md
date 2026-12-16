@@ -15,15 +15,19 @@ python benchmark/run5_fdtd.py
 
 | Run | কাজ | আনুমানিক সময় |
 |---|---|---|
-| run1 | preflight, smoke test, ডাটা snapshot আর 80/10/10 split লক, classical ML (ridge, k-NN, RF, extra trees, boosting, GP, k-NN lookup) | 30-60 মিনিট |
-| run2 | forward মডেল: MLP, ResMLP, 1D-CNN, SpecViT। প্রথমে প্রতিটা মডেলের 4টা setting validation-এ tuning, তারপর বাছাই করা setting দিয়ে বাকি 4 seed। শেষে tandem-এর surrogate বাছাই | 7-9 ঘণ্টা |
-| run3 | inverse মডেল: direct আর tandem (MLP, CNN, MetaViT), MDN, cVAE, দুটো ablation, প্রতিটা 5 seed-এ | 8-12 ঘণ্টা |
-| run4 | test সেটে মূল্যায়ন, data efficiency (10/25/50% ডাটা), রিপোর্ট | 3-4.5 ঘণ্টা |
-| run5 | Lumerical FDTD যাচাই: 50 target x 4 মডেল (প্রায় 200 simulation), তারপর চূড়ান্ত রিপোর্ট | sweep-এর হার (~2 মিনিট/simulation) ধরলে প্রায় 7 ঘণ্টা |
+| run1 | preflight, smoke test, ডাটা snapshot আর 80/10/10 split লক, classical ML (ridge, k-NN, RF, extra trees, boosting, GP, k-NN lookup) | **শেষ: 48 মিনিট** (GP একাই প্রায় 28 মিনিট) |
+| run2 | forward মডেল: MLP, ResMLP, 1D-CNN, SpecViT। প্রথমে প্রতিটা মডেলের 4টা setting validation-এ tuning, তারপর বাছাই করা setting দিয়ে বাকি 4 seed। শেষে tandem-এর surrogate বাছাই | **শেষ: 7 ঘণ্টা 44 মিনিট** |
+| run3 | inverse মডেল: direct আর tandem (MLP, CNN, MetaViT), MDN, cVAE, দুটো ablation, প্রতিটা 5 seed-এ (মোট 50টা ট্রেনিং) | 14-20 ঘণ্টা |
+| run4 | test সেটে মূল্যায়ন, data efficiency (10/25/50% ডাটা, 36টা ট্রেনিং), রিপোর্ট | 3-4 ঘণ্টা |
+| run5 | Lumerical FDTD যাচাই: 50 target x 4 মডেল (প্রায় 200 simulation, শুরুতে 3টা sanity), তারপর চূড়ান্ত রিপোর্ট | প্রায় 7 ঘণ্টা (sweep-এর হার, ~2 মিনিট/simulation) |
 
-সময়গুলো অনুমান। প্রথম run-এর লগ দেখে আসল হিসাব পাওয়া যাবে।
+run1 আর run2-এর সময় ল্যাবের PC-তে আসলে যা লেগেছে। বাকিগুলো ওই মাপা সময় থেকে অনুমান:
 
-- প্রতিটা run শুরুতে preflight চেক আর smoke test চালায়। Smoke test মানে পুরো পাইপলাইন 600 স্যাম্পল আর ছোট epoch-এ, 3-5 মিনিট, যাতে কোডে bug থাকলে আগেই ধরা পড়ে।
+- run2-তে প্রতিটা ট্রেনিং (3000 epoch) লেগেছে: MLP ~4 মিনিট, ResMLP ~7, 1D-CNN ~18.5, SpecViT ~28 মিনিট।
+- run3: tandem ট্রেনিংয়ে প্রতিটা ধাপে inverse মডেলের সাথে SpecViT surrogate-এর ভেতর দিয়েও হিসাব চলে। MetaViT প্রতি স্যাম্পলে SpecViT-এর চেয়ে প্রায় 20 গুণ বেশি হিসাব করে (101টা token বনাম 7টা)। তাই tandem MetaViT-এর প্রতিটা ট্রেনিং মোটামুটি 30-50 মিনিট, আর এরকম ট্রেনিং প্রতি seed-এ 3টা। সব মিলিয়ে প্রতি seed-এ প্রায় 3-4 ঘণ্টা। শুরুর প্রথম MetaViT ট্রেনিংয়ের লগে প্রতি 25 epoch-এর সময় দেখলেই মোট সময় বোঝা যাবে।
+- run4: data efficiency-র 36টা ট্রেনিং ছোট ডাটায় হয়, তাই সময় ডাটার পরিমাণের অনুপাতে কম লাগে। এর সাথে test মূল্যায়নে আরও প্রায় 30 মিনিট।
+
+- প্রতিটা run শুরুতে preflight চেক আর smoke test চালায়। Smoke test মানে পুরো পাইপলাইন 600 স্যাম্পল আর ছোট epoch-এ, ল্যাবের GPU-তে 1 মিনিটের কম (run3 আর run4-এ কয়েক মিনিট), যাতে কোডে bug থাকলে আগেই ধরা পড়ে।
 - প্রতিটা ধাপ শেষে ফলাফল আর লগ নিজে থেকে GitHub-এ push হয়। run5 মাঝপথেও প্রতি 20টা simulation পর push করে।
 - আগের run শেষ না হলে পরের run শুরুই হবে না, সাথে সাথে বলে দেবে।
 - কোনো run-এ এরর হলে শুধু সেটাই আবার চালাতে হবে। আগের run-গুলোর কাজ নষ্ট হয় না।
