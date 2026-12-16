@@ -1,0 +1,15 @@
+===== 2026-12-16 11:46:45 | mode full | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s2_classical.py
+========================================================================
+ [CLASSICAL] Classical ML baselines (CPU)
+========================================================================
+[INFO]    PCA: 90 components keep 99.9904% variance (val reconstruction MSE 1.31e-06, the floor of every PCA-based model)
+[SKIP]    poly_ridge already fitted
+[SKIP]    knn already fitted
+[SKIP]    random_forest already fitted
+[SKIP]    extra_trees already fitted
+[SKIP]    gbrt already fitted
+[SKIP]    gp already fitted
+[SKIP]    knn_lookup already fitted
+[SKIP]    rf_inverse already fitted
+[DONE]    classical stage finished
+===== exit code 0 after 2s
