@@ -1,10 +1,9 @@
 {
-  "run": "run1",
-  "run_id": "run1_20261216_134334",
-  "started": "2026-12-16 13:43:34",
+  "run": "run2",
+  "run_id": "run2_20261216_144110",
+  "started": "2026-12-16 14:41:10",
   "stages_planned": [
-    "s1",
-    "s2"
+    "s3"
   ],
   "stages": [
     {
@@ -16,21 +15,15 @@
     {
       "stage": "smoke",
       "result": "OK",
-      "seconds": 24
+      "seconds": 32
     },
     {
-      "stage": "s1",
-      "title": "data snapshot and split",
+      "stage": "s3",
+      "title": "forward-model training",
       "result": "OK",
-      "seconds": 0
-    },
-    {
-      "stage": "s2",
-      "title": "classical ML baselines",
-      "result": "OK",
-      "seconds": 2872
+      "seconds": 27796
     }
   ],
-  "state": "FINISHED",
-  "elapsed_seconds": 2907
+  "state": "running",
+  "elapsed_seconds": 27833
 }

@@ -1,0 +1,161 @@
+===== 2026-12-16 14:41:39 | mode smoke | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s3_train_forward.py
+========================================================================
+ [FORWARD] Forward-model tuning and training
+========================================================================
+[CONFIG]  4 epochs (1 warm-up), AdamW + cosine, batch 128, 4 settings per model, seeds [42, 1]
+------------------------------------------------------------------------
+[STAGE]   tuning run 1/16: mlp, setting 1/4 (lr 1e-03 | fourier off | dropout 0.0)
+[TRAIN]   mlp_tune0_seed42 | lr 1e-03 | fourier off | dropout 0.0 | 4 epochs | 1,041,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.98209 | val 0.94444 | val R2 0.0492 | peak 46.15 pts | best 0.94444 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.86169 | val 0.87571 | val R2 0.1184 | peak 39.40 pts | best 0.87571 @ 4 | 0m 00s
+[DONE]    mlp_tune0_seed42: best val 0.875709 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 2/16: mlp, setting 2/4 (lr 1e-03 | fourier on | dropout 0.0)
+[TRAIN]   mlp_tune1_seed42 | lr 1e-03 | fourier on | dropout 0.0 | 4 epochs | 1,072,104 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.98511 | val 0.95382 | val R2 0.0397 | peak 80.45 pts | best 0.95382 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.88943 | val 0.89531 | val R2 0.0986 | peak 48.37 pts | best 0.89531 @ 4 | 0m 00s
+[DONE]    mlp_tune1_seed42: best val 0.895308 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 3/16: mlp, setting 3/4 (lr 3e-04 | fourier off | dropout 0.0)
+[TRAIN]   mlp_tune2_seed42 | lr 3e-04 | fourier off | dropout 0.0 | 4 epochs | 1,041,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99665 | val 0.97826 | val R2 0.0151 | peak 64.93 pts | best 0.97826 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.93737 | val 0.93475 | val R2 0.0589 | peak 47.60 pts | best 0.93475 @ 4 | 0m 00s
+[DONE]    mlp_tune2_seed42: best val 0.934746 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 4/16: mlp, setting 4/4 (lr 3e-04 | fourier on | dropout 0.0)
+[TRAIN]   mlp_tune3_seed42 | lr 3e-04 | fourier on | dropout 0.0 | 4 epochs | 1,072,104 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99750 | val 0.98247 | val R2 0.0109 | peak 111.70 pts | best 0.98247 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.94963 | val 0.94732 | val R2 0.0463 | peak 74.10 pts | best 0.94732 @ 4 | 0m 00s
+[DONE]    mlp_tune3_seed42: best val 0.947317 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[OK]      mlp: selected lr 1e-03 | fourier off | dropout 0.0 (val loss 0.87571)
+  |-- lr 1e-03 | fourier off | dropout 0.0 -> val loss 0.87571 at epoch 4
+  |-- lr 1e-03 | fourier on | dropout 0.0 -> val loss 0.89531 at epoch 4
+  |-- lr 3e-04 | fourier off | dropout 0.0 -> val loss 0.93475 at epoch 4
+  |-- lr 3e-04 | fourier on | dropout 0.0 -> val loss 0.94732 at epoch 4
+  |-- mlp_tune0_seed42 -> mlp_seed42
+------------------------------------------------------------------------
+[STAGE]   tuning run 5/16: resmlp, setting 1/4 (lr 1e-03 | fourier off | dropout 0.0)
+[TRAIN]   resmlp_tune0_seed42 | lr 1e-03 | fourier off | dropout 0.0 | 4 epochs | 1,312,744 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 1.13911 | val 0.94635 | val R2 0.0472 | peak 41.95 pts | best 0.94635 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.83908 | val 0.84813 | val R2 0.1461 | peak 38.28 pts | best 0.84813 @ 4 | 0m 00s
+[DONE]    resmlp_tune0_seed42: best val 0.848135 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 6/16: resmlp, setting 2/4 (lr 1e-03 | fourier on | dropout 0.0)
+[TRAIN]   resmlp_tune1_seed42 | lr 1e-03 | fourier on | dropout 0.0 | 4 epochs | 1,328,104 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 1.17204 | val 0.96521 | val R2 0.0282 | peak 63.10 pts | best 0.96521 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.82281 | val 0.84677 | val R2 0.1475 | peak 36.00 pts | best 0.84677 @ 4 | 0m 00s
+[DONE]    resmlp_tune1_seed42: best val 0.846772 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 7/16: resmlp, setting 3/4 (lr 3e-04 | fourier off | dropout 0.0)
+[TRAIN]   resmlp_tune2_seed42 | lr 3e-04 | fourier off | dropout 0.0 | 4 epochs | 1,312,744 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 1.23396 | val 1.09863 | val R2 -0.1061 | peak 231.52 pts | best 1.09863 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.92678 | val 0.93062 | val R2 0.0631 | peak 42.52 pts | best 0.93062 @ 4 | 0m 00s
+[DONE]    resmlp_tune2_seed42: best val 0.930624 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 8/16: resmlp, setting 4/4 (lr 3e-04 | fourier on | dropout 0.0)
+[TRAIN]   resmlp_tune3_seed42 | lr 3e-04 | fourier on | dropout 0.0 | 4 epochs | 1,328,104 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 1.26684 | val 1.15379 | val R2 -0.1616 | peak 150.48 pts | best 1.15379 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.94037 | val 0.95057 | val R2 0.0430 | peak 52.65 pts | best 0.95057 @ 4 | 0m 00s
+[DONE]    resmlp_tune3_seed42: best val 0.950565 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[OK]      resmlp: selected lr 1e-03 | fourier on | dropout 0.0 (val loss 0.84677)
+  |-- lr 1e-03 | fourier off | dropout 0.0 -> val loss 0.84813 at epoch 4
+  |-- lr 1e-03 | fourier on | dropout 0.0 -> val loss 0.84677 at epoch 4
+  |-- lr 3e-04 | fourier off | dropout 0.0 -> val loss 0.93062 at epoch 4
+  |-- lr 3e-04 | fourier on | dropout 0.0 -> val loss 0.95057 at epoch 4
+  |-- resmlp_tune1_seed42 -> resmlp_seed42
+------------------------------------------------------------------------
+[STAGE]   tuning run 9/16: cnn, setting 1/4 (lr 1e-03 | fourier off | dropout 0.0)
+[TRAIN]   cnn_tune0_seed42 | lr 1e-03 | fourier off | dropout 0.0 | 4 epochs | 1,105,857 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 2.15131 | val 1.53429 | val R2 -0.5447 | peak 220.00 pts | best 1.53429 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 1.07541 | val 1.14046 | val R2 -0.1482 | peak 138.48 pts | best 1.14046 @ 4 | 0m 00s
+[DONE]    cnn_tune0_seed42: best val 1.140465 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 10/16: cnn, setting 2/4 (lr 1e-03 | fourier on | dropout 0.0)
+[TRAIN]   cnn_tune1_seed42 | lr 1e-03 | fourier on | dropout 0.0 | 4 epochs | 1,113,537 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 1.88860 | val 1.12932 | val R2 -0.1370 | peak 246.88 pts | best 1.12932 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 1.07583 | val 1.12761 | val R2 -0.1353 | peak 200.55 pts | best 1.12761 @ 4 | 0m 00s
+[DONE]    cnn_tune1_seed42: best val 1.127609 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 11/16: cnn, setting 3/4 (lr 3e-04 | fourier off | dropout 0.0)
+[TRAIN]   cnn_tune2_seed42 | lr 3e-04 | fourier off | dropout 0.0 | 4 epochs | 1,105,857 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 2.53772 | val 1.58642 | val R2 -0.5972 | peak 263.02 pts | best 1.58642 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 1.47622 | val 1.43361 | val R2 -0.4433 | peak 218.75 pts | best 1.43361 @ 4 | 0m 00s
+[DONE]    cnn_tune2_seed42: best val 1.433613 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 12/16: cnn, setting 4/4 (lr 3e-04 | fourier on | dropout 0.0)
+[TRAIN]   cnn_tune3_seed42 | lr 3e-04 | fourier on | dropout 0.0 | 4 epochs | 1,113,537 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 2.07495 | val 1.19395 | val R2 -0.2020 | peak 265.12 pts | best 1.19395 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 1.47472 | val 1.32327 | val R2 -0.3322 | peak 250.28 pts | best 1.19395 @ 1 | 0m 00s
+[DONE]    cnn_tune3_seed42: best val 1.193951 at epoch 1 (0m 00s)
+------------------------------------------------------------------------
+[OK]      cnn: selected lr 1e-03 | fourier on | dropout 0.0 (val loss 1.12761)
+  |-- lr 1e-03 | fourier off | dropout 0.0 -> val loss 1.14046 at epoch 4
+  |-- lr 1e-03 | fourier on | dropout 0.0 -> val loss 1.12761 at epoch 4
+  |-- lr 3e-04 | fourier off | dropout 0.0 -> val loss 1.43361 at epoch 4
+  |-- lr 3e-04 | fourier on | dropout 0.0 -> val loss 1.19395 at epoch 1
+  |-- cnn_tune1_seed42 -> cnn_seed42
+------------------------------------------------------------------------
+[STAGE]   tuning run 13/16: specvit, setting 1/4 (lr 1e-03 | fourier off | dropout 0.0)
+[TRAIN]   specvit_tune0_seed42 | lr 1e-03 | fourier off | dropout 0.0 | 4 epochs | 797,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99429 | val 0.96160 | val R2 0.0319 | peak 112.60 pts | best 0.96160 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.92451 | val 0.92742 | val R2 0.0663 | peak 82.03 pts | best 0.92742 @ 4 | 0m 00s
+[DONE]    specvit_tune0_seed42: best val 0.927421 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 14/16: specvit, setting 2/4 (lr 1e-03 | fourier on | dropout 0.0)
+[TRAIN]   specvit_tune1_seed42 | lr 1e-03 | fourier on | dropout 0.0 | 4 epochs | 798,536 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99134 | val 0.95675 | val R2 0.0368 | peak 80.62 pts | best 0.95675 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.92134 | val 0.92788 | val R2 0.0658 | peak 86.18 pts | best 0.92788 @ 4 | 0m 00s
+[DONE]    specvit_tune1_seed42: best val 0.927883 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 15/16: specvit, setting 3/4 (lr 3e-04 | fourier off | dropout 0.0)
+[TRAIN]   specvit_tune2_seed42 | lr 3e-04 | fourier off | dropout 0.0 | 4 epochs | 797,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99976 | val 0.98394 | val R2 0.0094 | peak 182.22 pts | best 0.98394 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.96185 | val 0.95527 | val R2 0.0383 | peak 119.62 pts | best 0.95527 @ 4 | 0m 00s
+[DONE]    specvit_tune2_seed42: best val 0.955268 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   tuning run 16/16: specvit, setting 4/4 (lr 3e-04 | fourier on | dropout 0.0)
+[TRAIN]   specvit_tune3_seed42 | lr 3e-04 | fourier on | dropout 0.0 | 4 epochs | 798,536 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99887 | val 0.98244 | val R2 0.0109 | peak 81.70 pts | best 0.98244 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.95841 | val 0.95188 | val R2 0.0417 | peak 78.27 pts | best 0.95188 @ 4 | 0m 00s
+[DONE]    specvit_tune3_seed42: best val 0.951878 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[OK]      specvit: selected lr 1e-03 | fourier off | dropout 0.0 (val loss 0.92742)
+  |-- lr 1e-03 | fourier off | dropout 0.0 -> val loss 0.92742 at epoch 4
+  |-- lr 1e-03 | fourier on | dropout 0.0 -> val loss 0.92788 at epoch 4
+  |-- lr 3e-04 | fourier off | dropout 0.0 -> val loss 0.95527 at epoch 4
+  |-- lr 3e-04 | fourier on | dropout 0.0 -> val loss 0.95188 at epoch 4
+  |-- specvit_tune0_seed42 -> specvit_seed42
+------------------------------------------------------------------------
+[STAGE]   seed run 1/4
+[TRAIN]   mlp_seed1 | lr 1e-03 | fourier off | dropout 0.0 | 4 epochs | 1,041,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.98007 | val 0.94476 | val R2 0.0488 | peak 74.68 pts | best 0.94476 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.86172 | val 0.87810 | val R2 0.1159 | peak 47.25 pts | best 0.87810 @ 4 | 0m 00s
+[DONE]    mlp_seed1: best val 0.878098 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   seed run 2/4
+[TRAIN]   resmlp_seed1 | lr 1e-03 | fourier on | dropout 0.0 | 4 epochs | 1,328,104 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 1.18431 | val 0.97079 | val R2 0.0226 | peak 52.08 pts | best 0.97079 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.82525 | val 0.84193 | val R2 0.1524 | peak 34.20 pts | best 0.84193 @ 4 | 0m 00s
+[DONE]    resmlp_seed1: best val 0.841928 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   seed run 3/4
+[TRAIN]   cnn_seed1 | lr 1e-03 | fourier on | dropout 0.0 | 4 epochs | 1,113,537 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 2.09412 | val 1.32702 | val R2 -0.3360 | peak 317.55 pts | best 1.32702 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 1.10313 | val 1.20243 | val R2 -0.2106 | peak 322.95 pts | best 1.20243 @ 4 | 0m 00s
+[DONE]    cnn_seed1: best val 1.202428 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   seed run 4/4
+[TRAIN]   specvit_seed1 | lr 1e-03 | fourier off | dropout 0.0 | 4 epochs | 797,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/4 | train 0.99139 | val 0.96122 | val R2 0.0323 | peak 126.38 pts | best 0.96122 @ 1 | 0m 00s
+  |-- epoch     4/4 | train 0.92691 | val 0.92810 | val R2 0.0656 | peak 89.68 pts | best 0.92810 @ 4 | 0m 00s
+[DONE]    specvit_seed1: best val 0.928097 at epoch 4 (0m 00s)
+------------------------------------------------------------------------
+[OK]      tandem surrogate: resmlp (primary seed 42, lowest mean validation loss over seeds)
+  |-- resmlp   mean val loss 0.84435
+  |-- mlp      mean val loss 0.87690
+  |-- specvit  mean val loss 0.92776
+  |-- cnn      mean val loss 1.16502
+[DONE]    forward stage finished (0m 07s)
+===== exit code 0 after 8s

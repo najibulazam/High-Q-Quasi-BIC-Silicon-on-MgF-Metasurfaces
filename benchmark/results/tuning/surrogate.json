@@ -1,0 +1,16 @@
+{
+  "model": "specvit",
+  "seed": 42,
+  "rule": "lowest mean validation loss over seeds",
+  "mean_val_loss": {
+    "mlp": 0.07247073352336883,
+    "resmlp": 0.03491092100739479,
+    "cnn": 0.12353296279907226,
+    "specvit": 0.019060075283050537
+  },
+  "cfg": {
+    "lr": 0.001,
+    "fourier": true,
+    "dropout": 0.0
+  }
+}

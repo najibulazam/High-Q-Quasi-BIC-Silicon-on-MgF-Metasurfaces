@@ -1,0 +1,29 @@
+{
+  "run": "run2",
+  "run_id": "run2_20261216_144110",
+  "started": "2026-12-16 14:41:10",
+  "stages_planned": [
+    "s3"
+  ],
+  "stages": [
+    {
+      "stage": "s0",
+      "title": "preflight",
+      "result": "OK",
+      "seconds": 5
+    },
+    {
+      "stage": "smoke",
+      "result": "OK",
+      "seconds": 32
+    },
+    {
+      "stage": "s3",
+      "title": "forward-model training",
+      "result": "OK",
+      "seconds": 27796
+    }
+  ],
+  "state": "running",
+  "elapsed_seconds": 27833
+}

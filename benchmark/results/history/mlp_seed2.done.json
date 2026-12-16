@@ -1,0 +1,25 @@
+{
+  "model": "mlp",
+  "kind": "forward",
+  "tag": "mlp_seed2",
+  "seed": 2,
+  "train_frac": 1.0,
+  "n_train": 8800,
+  "recipe": {
+    "optimizer": "AdamW",
+    "schedule": "linear warm-up + cosine",
+    "epochs": 3000,
+    "warmup_epochs": 90,
+    "weight_decay": 0.0001,
+    "batch": 128,
+    "lr": 0.0003,
+    "fourier": true,
+    "dropout": 0.0
+  },
+  "best_val_loss": 0.0744922012090683,
+  "best_epoch": 475,
+  "epochs": 3000,
+  "n_params": 1072104,
+  "train_seconds": 241.7282898426056,
+  "device": "cuda"
+}

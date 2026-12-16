@@ -1,0 +1,26 @@
+{
+  "model": "cnn",
+  "kind": "forward",
+  "tag": "cnn_seed42",
+  "seed": 42,
+  "train_frac": 1.0,
+  "n_train": 8800,
+  "recipe": {
+    "optimizer": "AdamW",
+    "schedule": "linear warm-up + cosine",
+    "epochs": 3000,
+    "warmup_epochs": 90,
+    "weight_decay": 0.0001,
+    "batch": 128,
+    "lr": 0.001,
+    "fourier": false,
+    "dropout": 0.0
+  },
+  "best_val_loss": 0.12114085257053375,
+  "best_epoch": 1327,
+  "epochs": 3000,
+  "n_params": 1105857,
+  "train_seconds": 1104.8882505893707,
+  "device": "cuda",
+  "copied_from": "cnn_tune0_seed42"
+}

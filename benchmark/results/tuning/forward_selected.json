@@ -1,0 +1,270 @@
+{
+  "models": {
+    "mlp": {
+      "cfg": {
+        "lr": 0.0003,
+        "fourier": true,
+        "dropout": 0.0
+      },
+      "tag": "mlp_tune3_seed42",
+      "best_val_loss": 0.07341626286506653,
+      "grid": [
+        {
+          "k": 0,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.10208155959844589,
+          "best_epoch": 806,
+          "train_seconds": 219.2974352836609,
+          "tag": "mlp_tune0_seed42"
+        },
+        {
+          "k": 1,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.07543136179447174,
+          "best_epoch": 185,
+          "train_seconds": 241.41780543327332,
+          "tag": "mlp_tune1_seed42"
+        },
+        {
+          "k": 2,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.11019772291183472,
+          "best_epoch": 1996,
+          "train_seconds": 239.4471275806427,
+          "tag": "mlp_tune2_seed42"
+        },
+        {
+          "k": 3,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.07341626286506653,
+          "best_epoch": 522,
+          "train_seconds": 233.54273295402527,
+          "tag": "mlp_tune3_seed42"
+        }
+      ]
+    },
+    "resmlp": {
+      "cfg": {
+        "lr": 0.0003,
+        "fourier": true,
+        "dropout": 0.0
+      },
+      "tag": "resmlp_tune3_seed42",
+      "best_val_loss": 0.03396565839648247,
+      "grid": [
+        {
+          "k": 0,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.04166863486170769,
+          "best_epoch": 385,
+          "train_seconds": 438.9425964355469,
+          "tag": "resmlp_tune0_seed42"
+        },
+        {
+          "k": 1,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.03699075058102608,
+          "best_epoch": 321,
+          "train_seconds": 454.16631150245667,
+          "tag": "resmlp_tune1_seed42"
+        },
+        {
+          "k": 2,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.04616021364927292,
+          "best_epoch": 2934,
+          "train_seconds": 429.3408203125,
+          "tag": "resmlp_tune2_seed42"
+        },
+        {
+          "k": 3,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.03396565839648247,
+          "best_epoch": 2022,
+          "train_seconds": 425.5858201980591,
+          "tag": "resmlp_tune3_seed42"
+        }
+      ]
+    },
+    "cnn": {
+      "cfg": {
+        "lr": 0.001,
+        "fourier": false,
+        "dropout": 0.0
+      },
+      "tag": "cnn_tune0_seed42",
+      "best_val_loss": 0.12114085257053375,
+      "grid": [
+        {
+          "k": 0,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.12114085257053375,
+          "best_epoch": 1327,
+          "train_seconds": 1104.8882505893707,
+          "tag": "cnn_tune0_seed42"
+        },
+        {
+          "k": 1,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.1858082264661789,
+          "best_epoch": 2819,
+          "train_seconds": 1129.1095197200775,
+          "tag": "cnn_tune1_seed42"
+        },
+        {
+          "k": 2,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.1473269909620285,
+          "best_epoch": 166,
+          "train_seconds": 1109.022395849228,
+          "tag": "cnn_tune2_seed42"
+        },
+        {
+          "k": 3,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.15246108174324036,
+          "best_epoch": 2984,
+          "train_seconds": 1127.1049363613129,
+          "tag": "cnn_tune3_seed42"
+        }
+      ]
+    },
+    "specvit": {
+      "cfg": {
+        "lr": 0.001,
+        "fourier": true,
+        "dropout": 0.0
+      },
+      "tag": "specvit_tune1_seed42",
+      "best_val_loss": 0.021464213728904724,
+      "grid": [
+        {
+          "k": 0,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.026990283280611038,
+          "best_epoch": 714,
+          "train_seconds": 1683.9916677474976,
+          "tag": "specvit_tune0_seed42"
+        },
+        {
+          "k": 1,
+          "cfg": {
+            "lr": 0.001,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.021464213728904724,
+          "best_epoch": 1101,
+          "train_seconds": 1711.931407213211,
+          "tag": "specvit_tune1_seed42"
+        },
+        {
+          "k": 2,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": false,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.03230518475174904,
+          "best_epoch": 672,
+          "train_seconds": 1683.371206521988,
+          "tag": "specvit_tune2_seed42"
+        },
+        {
+          "k": 3,
+          "cfg": {
+            "lr": 0.0003,
+            "fourier": true,
+            "dropout": 0.0
+          },
+          "best_val_loss": 0.024640068411827087,
+          "best_epoch": 2042,
+          "train_seconds": 1666.518182516098,
+          "tag": "specvit_tune3_seed42"
+        }
+      ]
+    }
+  },
+  "grid": [
+    {
+      "lr": 0.001,
+      "fourier": false,
+      "dropout": 0.0
+    },
+    {
+      "lr": 0.001,
+      "fourier": true,
+      "dropout": 0.0
+    },
+    {
+      "lr": 0.0003,
+      "fourier": false,
+      "dropout": 0.0
+    },
+    {
+      "lr": 0.0003,
+      "fourier": true,
+      "dropout": 0.0
+    }
+  ],
+  "recipe": {
+    "optimizer": "AdamW",
+    "schedule": "linear warm-up + cosine",
+    "epochs": 3000,
+    "warmup_epochs": 90,
+    "weight_decay": 0.0001,
+    "batch": 128
+  }
+}
