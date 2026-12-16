@@ -24,3 +24,9 @@ logs: benchmark\logs\run1_20261216_113611
 # STAGE s2: classical ML baselines
 ########################################################################
 [OK]     s2 classical ML baselines finished in 7m 44s (run total 0.14 h)
+[PUSH]   pushed to GitHub: benchmark run1 s2: classical ML baselines done (run1_20261216_113611)
+[PUSH]   pushed to GitHub: benchmark run1 finished (run1_20261216_113611)
+
+########################################################################
+# RUN1 FINISHED in 0.14 h
+########################################################################
