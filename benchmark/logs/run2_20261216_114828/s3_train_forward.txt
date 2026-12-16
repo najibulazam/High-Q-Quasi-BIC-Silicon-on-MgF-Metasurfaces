@@ -1,0 +1,381 @@
+===== 2026-12-16 11:49:02 | mode full | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s3_train_forward.py
+========================================================================
+ [FORWARD] Forward-model training
+========================================================================
+------------------------------------------------------------------------
+[STAGE]   forward run 1/20
+[TRAIN]   specvit_seed42 | 1550 epochs | 797,384 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.92682 | val 0.86585 | val R2 0.1326 | peak 46.61 pts | best 0.86585 @ 1 | 0m 01s
+  |-- epoch    50/1550 | train 0.19953 | val 0.16596 | val R2 0.8337 | peak 3.12 pts | best 0.16298 @ 47 | 0m 32s
+  |-- epoch   100/1550 | train 0.18527 | val 0.15188 | val R2 0.8478 | peak 3.06 pts | best 0.15188 @ 100 | 1m 03s
+  |-- epoch   150/1550 | train 0.15498 | val 0.13428 | val R2 0.8655 | peak 2.75 pts | best 0.13159 @ 143 | 1m 34s
+  |-- epoch   200/1550 | train 0.17670 | val 0.13832 | val R2 0.8614 | peak 2.88 pts | best 0.13159 @ 143 | 2m 05s
+  |-- epoch   250/1550 | train 0.14303 | val 0.10131 | val R2 0.8985 | peak 2.30 pts | best 0.09420 @ 247 | 2m 42s
+  |-- epoch   300/1550 | train 0.11560 | val 0.08634 | val R2 0.9135 | peak 2.02 pts | best 0.08634 @ 300 | 3m 13s
+  |-- epoch   350/1550 | train 0.10698 | val 0.08786 | val R2 0.9120 | peak 2.24 pts | best 0.08294 @ 328 | 3m 44s
+  |-- epoch   400/1550 | train 0.14543 | val 0.13427 | val R2 0.8655 | peak 3.01 pts | best 0.08294 @ 328 | 4m 15s
+  |-- epoch   450/1550 | train 0.12717 | val 0.10472 | val R2 0.8951 | peak 2.53 pts | best 0.08294 @ 328 | 4m 46s
+  |-- epoch   500/1550 | train 0.12006 | val 0.12819 | val R2 0.8716 | peak 2.92 pts | best 0.08294 @ 328 | 5m 16s
+  |-- epoch   550/1550 | train 0.11082 | val 0.16019 | val R2 0.8395 | peak 3.32 pts | best 0.08294 @ 328 | 5m 47s
+  |-- epoch   600/1550 | train 0.10268 | val 0.10371 | val R2 0.8961 | peak 2.33 pts | best 0.07741 @ 589 | 6m 18s
+  |-- epoch   650/1550 | train 0.09163 | val 0.09197 | val R2 0.9079 | peak 2.30 pts | best 0.07741 @ 589 | 6m 48s
+  |-- epoch   700/1550 | train 0.08893 | val 0.07893 | val R2 0.9209 | peak 2.07 pts | best 0.07464 @ 665 | 7m 19s
+  |-- epoch   750/1550 | train 0.08575 | val 0.08367 | val R2 0.9162 | peak 2.22 pts | best 0.07464 @ 665 | 7m 49s
+  |-- epoch   800/1550 | train 0.12306 | val 0.11563 | val R2 0.8842 | peak 2.48 pts | best 0.07464 @ 665 | 8m 23s
+  |-- epoch   850/1550 | train 0.12312 | val 0.13823 | val R2 0.8615 | peak 2.86 pts | best 0.07464 @ 665 | 9m 05s
+  |-- epoch   900/1550 | train 0.11211 | val 0.11939 | val R2 0.8804 | peak 2.74 pts | best 0.07464 @ 665 | 9m 47s
+  |-- epoch   950/1550 | train 0.11033 | val 0.12708 | val R2 0.8727 | peak 2.95 pts | best 0.07464 @ 665 | 10m 22s
+  |-- epoch  1000/1550 | train 0.10615 | val 0.11378 | val R2 0.8860 | peak 2.76 pts | best 0.07464 @ 665 | 10m 52s
+  |-- epoch  1050/1550 | train 0.10245 | val 0.10768 | val R2 0.8921 | peak 2.57 pts | best 0.07464 @ 665 | 11m 23s
+  |-- epoch  1100/1550 | train 0.09952 | val 0.11907 | val R2 0.8807 | peak 2.84 pts | best 0.07464 @ 665 | 11m 53s
+  |-- epoch  1150/1550 | train 0.09516 | val 0.10334 | val R2 0.8965 | peak 2.52 pts | best 0.07464 @ 665 | 12m 24s
+  |-- epoch  1200/1550 | train 0.09556 | val 0.09089 | val R2 0.9089 | peak 2.25 pts | best 0.07464 @ 665 | 12m 54s
+  |-- epoch  1250/1550 | train 0.08483 | val 0.09406 | val R2 0.9058 | peak 2.33 pts | best 0.07464 @ 665 | 13m 25s
+  |-- epoch  1300/1550 | train 0.08354 | val 0.08474 | val R2 0.9151 | peak 2.14 pts | best 0.07140 @ 1290 | 13m 55s
+  |-- epoch  1350/1550 | train 0.08072 | val 0.09594 | val R2 0.9039 | peak 2.45 pts | best 0.07140 @ 1290 | 14m 34s
+  |-- epoch  1400/1550 | train 0.07757 | val 0.08717 | val R2 0.9127 | peak 2.29 pts | best 0.07140 @ 1290 | 15m 14s
+  |-- epoch  1450/1550 | train 0.07319 | val 0.08955 | val R2 0.9103 | peak 2.35 pts | best 0.07140 @ 1290 | 15m 44s
+  |-- epoch  1500/1550 | train 0.07346 | val 0.08666 | val R2 0.9132 | peak 2.27 pts | best 0.07140 @ 1290 | 16m 15s
+  |-- epoch  1550/1550 | train 0.07236 | val 0.08588 | val R2 0.9140 | peak 2.26 pts | best 0.07140 @ 1290 | 16m 46s
+[DONE]    specvit_seed42: best val 0.071401 at epoch 1290 (16m 46s)
+------------------------------------------------------------------------
+[STAGE]   forward run 2/20
+[TRAIN]   mlp_seed42 | 1550 epochs | 1,041,384 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.79381 | val 0.66778 | val R2 0.3310 | peak 14.77 pts | best 0.66778 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.15572 | val 0.17119 | val R2 0.8285 | peak 2.90 pts | best 0.17119 @ 49 | 0m 04s
+  |-- epoch   100/1550 | train 0.12893 | val 0.14263 | val R2 0.8571 | peak 2.81 pts | best 0.14263 @ 100 | 0m 07s
+  |-- epoch   150/1550 | train 0.10951 | val 0.13037 | val R2 0.8694 | peak 2.49 pts | best 0.13036 @ 148 | 0m 11s
+  |-- epoch   200/1550 | train 0.13224 | val 0.14693 | val R2 0.8528 | peak 2.80 pts | best 0.13036 @ 148 | 0m 15s
+  |-- epoch   250/1550 | train 0.11380 | val 0.13261 | val R2 0.8671 | peak 2.58 pts | best 0.13036 @ 148 | 0m 18s
+  |-- epoch   300/1550 | train 0.10423 | val 0.12635 | val R2 0.8734 | peak 2.56 pts | best 0.12540 @ 299 | 0m 22s
+  |-- epoch   350/1550 | train 0.10042 | val 0.12374 | val R2 0.8760 | peak 2.45 pts | best 0.12372 @ 341 | 0m 25s
+  |-- epoch   400/1550 | train 0.11217 | val 0.13072 | val R2 0.8690 | peak 2.55 pts | best 0.12372 @ 341 | 0m 29s
+  |-- epoch   450/1550 | train 0.10650 | val 0.12947 | val R2 0.8703 | peak 2.36 pts | best 0.12372 @ 341 | 0m 32s
+  |-- epoch   500/1550 | train 0.10329 | val 0.12211 | val R2 0.8777 | peak 2.43 pts | best 0.12211 @ 500 | 0m 36s
+  |-- epoch   550/1550 | train 0.09755 | val 0.12121 | val R2 0.8786 | peak 2.47 pts | best 0.11857 @ 540 | 0m 39s
+  |-- epoch   600/1550 | train 0.09394 | val 0.11741 | val R2 0.8824 | peak 2.41 pts | best 0.11614 @ 585 | 0m 43s
+  |-- epoch   650/1550 | train 0.09034 | val 0.11352 | val R2 0.8863 | peak 2.34 pts | best 0.11352 @ 650 | 0m 47s
+  |-- epoch   700/1550 | train 0.08788 | val 0.11250 | val R2 0.8873 | peak 2.30 pts | best 0.11219 @ 698 | 0m 51s
+  |-- epoch   750/1550 | train 0.08704 | val 0.11192 | val R2 0.8879 | peak 2.31 pts | best 0.11190 @ 741 | 0m 54s
+  |-- epoch   800/1550 | train 0.10319 | val 0.12146 | val R2 0.8783 | peak 2.42 pts | best 0.11190 @ 741 | 0m 58s
+  |-- epoch   850/1550 | train 0.09929 | val 0.12302 | val R2 0.8768 | peak 2.53 pts | best 0.11190 @ 741 | 1m 01s
+  |-- epoch   900/1550 | train 0.09899 | val 0.11879 | val R2 0.8810 | peak 2.37 pts | best 0.11190 @ 741 | 1m 04s
+  |-- epoch   950/1550 | train 0.09738 | val 0.11698 | val R2 0.8828 | peak 2.36 pts | best 0.11190 @ 741 | 1m 08s
+  |-- epoch  1000/1550 | train 0.09537 | val 0.11786 | val R2 0.8819 | peak 2.39 pts | best 0.11190 @ 741 | 1m 12s
+  |-- epoch  1050/1550 | train 0.09377 | val 0.11555 | val R2 0.8842 | peak 2.50 pts | best 0.11190 @ 741 | 1m 15s
+  |-- epoch  1100/1550 | train 0.09187 | val 0.11302 | val R2 0.8868 | peak 2.33 pts | best 0.11190 @ 741 | 1m 19s
+  |-- epoch  1150/1550 | train 0.09013 | val 0.11360 | val R2 0.8862 | peak 2.37 pts | best 0.11190 @ 741 | 1m 22s
+  |-- epoch  1200/1550 | train 0.08842 | val 0.11121 | val R2 0.8886 | peak 2.32 pts | best 0.10964 @ 1166 | 1m 26s
+  |-- epoch  1250/1550 | train 0.08669 | val 0.11035 | val R2 0.8895 | peak 2.28 pts | best 0.10916 @ 1248 | 1m 29s
+  |-- epoch  1300/1550 | train 0.08520 | val 0.10957 | val R2 0.8902 | peak 2.30 pts | best 0.10802 @ 1281 | 1m 33s
+  |-- epoch  1350/1550 | train 0.08373 | val 0.10818 | val R2 0.8916 | peak 2.26 pts | best 0.10702 @ 1324 | 1m 37s
+  |-- epoch  1400/1550 | train 0.08285 | val 0.10677 | val R2 0.8930 | peak 2.27 pts | best 0.10629 @ 1395 | 1m 40s
+  |-- epoch  1450/1550 | train 0.08177 | val 0.10628 | val R2 0.8935 | peak 2.26 pts | best 0.10592 @ 1448 | 1m 44s
+  |-- epoch  1500/1550 | train 0.08119 | val 0.10578 | val R2 0.8940 | peak 2.24 pts | best 0.10567 @ 1499 | 1m 47s
+  |-- epoch  1550/1550 | train 0.08099 | val 0.10570 | val R2 0.8941 | peak 2.25 pts | best 0.10567 @ 1499 | 1m 51s
+[DONE]    mlp_seed42: best val 0.105665 at epoch 1499 (1m 51s)
+------------------------------------------------------------------------
+[STAGE]   forward run 3/20
+[TRAIN]   resmlp_seed42 | 1550 epochs | 1,312,744 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.78444 | val 0.64081 | val R2 0.3580 | peak 17.55 pts | best 0.64081 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.12267 | val 0.12785 | val R2 0.8719 | peak 2.54 pts | best 0.12777 @ 47 | 0m 07s
+  |-- epoch   100/1550 | train 0.11957 | val 0.11239 | val R2 0.8874 | peak 2.59 pts | best 0.11239 @ 100 | 0m 15s
+  |-- epoch   150/1550 | train 0.08680 | val 0.09714 | val R2 0.9027 | peak 2.12 pts | best 0.09712 @ 149 | 0m 23s
+  |-- epoch   200/1550 | train 0.10478 | val 0.09871 | val R2 0.9011 | peak 2.23 pts | best 0.09712 @ 149 | 0m 30s
+  |-- epoch   250/1550 | train 0.07852 | val 0.08702 | val R2 0.9128 | peak 2.24 pts | best 0.07597 @ 242 | 0m 38s
+  |-- epoch   300/1550 | train 0.05991 | val 0.06467 | val R2 0.9352 | peak 1.65 pts | best 0.06117 @ 294 | 0m 45s
+  |-- epoch   350/1550 | train 0.05124 | val 0.05715 | val R2 0.9428 | peak 1.44 pts | best 0.05698 @ 336 | 0m 53s
+  |-- epoch   400/1550 | train 0.08154 | val 0.08320 | val R2 0.9167 | peak 2.12 pts | best 0.05698 @ 336 | 1m 00s
+  |-- epoch   450/1550 | train 0.07645 | val 0.07389 | val R2 0.9260 | peak 1.73 pts | best 0.05698 @ 336 | 1m 07s
+  |-- epoch   500/1550 | train 0.07147 | val 0.06492 | val R2 0.9350 | peak 1.72 pts | best 0.05698 @ 336 | 1m 14s
+  |-- epoch   550/1550 | train 0.06201 | val 0.06341 | val R2 0.9365 | peak 1.66 pts | best 0.05698 @ 336 | 1m 22s
+  |-- epoch   600/1550 | train 0.05319 | val 0.05965 | val R2 0.9402 | peak 1.59 pts | best 0.05216 @ 596 | 1m 29s
+  |-- epoch   650/1550 | train 0.04730 | val 0.05263 | val R2 0.9473 | peak 1.40 pts | best 0.04908 @ 638 | 1m 38s
+  |-- epoch   700/1550 | train 0.04313 | val 0.04859 | val R2 0.9513 | peak 1.30 pts | best 0.04706 @ 694 | 1m 45s
+  |-- epoch   750/1550 | train 0.04068 | val 0.04694 | val R2 0.9530 | peak 1.28 pts | best 0.04643 @ 726 | 1m 53s
+  |-- epoch   800/1550 | train 0.07811 | val 0.07993 | val R2 0.9199 | peak 1.87 pts | best 0.04643 @ 726 | 2m 00s
+  |-- epoch   850/1550 | train 0.07079 | val 0.06488 | val R2 0.9350 | peak 1.70 pts | best 0.04643 @ 726 | 2m 09s
+  |-- epoch   900/1550 | train 0.06965 | val 0.06095 | val R2 0.9389 | peak 1.66 pts | best 0.04643 @ 726 | 2m 19s
+  |-- epoch   950/1550 | train 0.06573 | val 0.06705 | val R2 0.9328 | peak 1.79 pts | best 0.04643 @ 726 | 2m 29s
+  |-- epoch  1000/1550 | train 0.06400 | val 0.05703 | val R2 0.9429 | peak 1.52 pts | best 0.04643 @ 726 | 2m 40s
+  |-- epoch  1050/1550 | train 0.05745 | val 0.06039 | val R2 0.9395 | peak 1.57 pts | best 0.04643 @ 726 | 2m 49s
+  |-- epoch  1100/1550 | train 0.05598 | val 0.05592 | val R2 0.9440 | peak 1.50 pts | best 0.04643 @ 726 | 2m 56s
+  |-- epoch  1150/1550 | train 0.05291 | val 0.06037 | val R2 0.9395 | peak 1.60 pts | best 0.04643 @ 726 | 3m 03s
+  |-- epoch  1200/1550 | train 0.04916 | val 0.05828 | val R2 0.9416 | peak 1.55 pts | best 0.04643 @ 726 | 3m 10s
+  |-- epoch  1250/1550 | train 0.04485 | val 0.04839 | val R2 0.9515 | peak 1.37 pts | best 0.04643 @ 726 | 3m 20s
+  |-- epoch  1300/1550 | train 0.04218 | val 0.04548 | val R2 0.9544 | peak 1.31 pts | best 0.04460 @ 1265 | 3m 28s
+  |-- epoch  1350/1550 | train 0.03983 | val 0.04542 | val R2 0.9545 | peak 1.31 pts | best 0.04338 @ 1345 | 3m 35s
+  |-- epoch  1400/1550 | train 0.03727 | val 0.04319 | val R2 0.9567 | peak 1.25 pts | best 0.04266 @ 1376 | 3m 43s
+  |-- epoch  1450/1550 | train 0.03558 | val 0.04248 | val R2 0.9574 | peak 1.24 pts | best 0.04172 @ 1430 | 3m 50s
+  |-- epoch  1500/1550 | train 0.03454 | val 0.04197 | val R2 0.9580 | peak 1.21 pts | best 0.04138 @ 1479 | 3m 58s
+  |-- epoch  1550/1550 | train 0.03423 | val 0.04133 | val R2 0.9586 | peak 1.21 pts | best 0.04122 @ 1549 | 4m 05s
+[DONE]    resmlp_seed42: best val 0.041219 at epoch 1549 (4m 05s)
+------------------------------------------------------------------------
+[STAGE]   forward run 4/20
+[TRAIN]   cnn_seed42 | 1550 epochs | 1,105,153 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 1.00000 | val 0.99816 | val R2 0.0000 | peak 530.93 pts | best 0.99816 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.99988 | val 0.99807 | val R2 0.0001 | peak 534.93 pts | best 0.99807 @ 43 | 0m 14s
+  |-- epoch   100/1550 | train 0.99979 | val 0.99798 | val R2 0.0002 | peak 534.93 pts | best 0.99798 @ 100 | 0m 29s
+  |-- epoch   150/1550 | train 0.99976 | val 0.99795 | val R2 0.0002 | peak 534.93 pts | best 0.99795 @ 140 | 0m 43s
+  |-- epoch   200/1550 | train 0.99973 | val 0.99794 | val R2 0.0002 | peak 533.93 pts | best 0.99790 @ 199 | 0m 58s
+  |-- epoch   250/1550 | train 0.99970 | val 0.99789 | val R2 0.0003 | peak 534.93 pts | best 0.99788 @ 247 | 1m 12s
+  |-- epoch   300/1550 | train 0.99969 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99787 @ 292 | 1m 27s
+  |-- epoch   350/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 534.93 pts | best 0.99787 @ 333 | 1m 41s
+  |-- epoch   400/1550 | train 0.99974 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99787 @ 333 | 1m 56s
+  |-- epoch   450/1550 | train 0.99969 | val 0.99791 | val R2 0.0003 | peak 532.93 pts | best 0.99787 @ 429 | 2m 10s
+  |-- epoch   500/1550 | train 0.99969 | val 0.99794 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 488 | 2m 25s
+  |-- epoch   550/1550 | train 0.99969 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 549 | 2m 39s
+  |-- epoch   600/1550 | train 0.99968 | val 0.99786 | val R2 0.0003 | peak 532.93 pts | best 0.99786 @ 590 | 2m 53s
+  |-- epoch   650/1550 | train 0.99967 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 629 | 3m 08s
+  |-- epoch   700/1550 | train 0.99967 | val 0.99787 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 682 | 3m 22s
+  |-- epoch   750/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 705 | 3m 37s
+  |-- epoch   800/1550 | train 0.99970 | val 0.99792 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 705 | 3m 51s
+  |-- epoch   850/1550 | train 0.99970 | val 0.99788 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 705 | 4m 06s
+  |-- epoch   900/1550 | train 0.99969 | val 0.99792 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 705 | 4m 20s
+  |-- epoch   950/1550 | train 0.99969 | val 0.99786 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 705 | 4m 34s
+  |-- epoch  1000/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 705 | 4m 49s
+  |-- epoch  1050/1550 | train 0.99968 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 705 | 5m 03s
+  |-- epoch  1100/1550 | train 0.99968 | val 0.99790 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 705 | 5m 17s
+  |-- epoch  1150/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 532.93 pts | best 0.99786 @ 1145 | 5m 32s
+  |-- epoch  1200/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 1169 | 5m 46s
+  |-- epoch  1250/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 1230 | 6m 01s
+  |-- epoch  1300/1550 | train 0.99967 | val 0.99789 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 1230 | 6m 15s
+  |-- epoch  1350/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 1339 | 6m 30s
+  |-- epoch  1400/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1339 | 6m 44s
+  |-- epoch  1450/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99785 @ 1445 | 6m 59s
+  |-- epoch  1500/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99785 @ 1445 | 7m 13s
+  |-- epoch  1550/1550 | train 0.99966 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99785 @ 1445 | 7m 27s
+[DONE]    cnn_seed42: best val 0.997855 at epoch 1445 (7m 27s)
+------------------------------------------------------------------------
+[STAGE]   forward run 5/20
+[TRAIN]   mlp_seed1 | 1550 epochs | 1,041,384 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.78574 | val 0.65428 | val R2 0.3445 | peak 13.68 pts | best 0.65428 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.14723 | val 0.16409 | val R2 0.8356 | peak 2.83 pts | best 0.16409 @ 50 | 0m 03s
+  |-- epoch   100/1550 | train 0.12331 | val 0.14620 | val R2 0.8535 | peak 2.50 pts | best 0.14293 @ 97 | 0m 07s
+  |-- epoch   150/1550 | train 0.10661 | val 0.12837 | val R2 0.8714 | peak 2.46 pts | best 0.12837 @ 150 | 0m 11s
+  |-- epoch   200/1550 | train 0.11725 | val 0.13252 | val R2 0.8672 | peak 2.53 pts | best 0.12837 @ 150 | 0m 14s
+  |-- epoch   250/1550 | train 0.10462 | val 0.12413 | val R2 0.8756 | peak 2.40 pts | best 0.12413 @ 250 | 0m 18s
+  |-- epoch   300/1550 | train 0.09661 | val 0.11778 | val R2 0.8820 | peak 2.38 pts | best 0.11778 @ 300 | 0m 21s
+  |-- epoch   350/1550 | train 0.09262 | val 0.11532 | val R2 0.8845 | peak 2.33 pts | best 0.11526 @ 340 | 0m 25s
+  |-- epoch   400/1550 | train 0.10776 | val 0.12656 | val R2 0.8732 | peak 2.49 pts | best 0.11526 @ 340 | 0m 28s
+  |-- epoch   450/1550 | train 0.10438 | val 0.12161 | val R2 0.8782 | peak 2.44 pts | best 0.11526 @ 340 | 0m 32s
+  |-- epoch   500/1550 | train 0.09940 | val 0.12145 | val R2 0.8783 | peak 2.37 pts | best 0.11526 @ 340 | 0m 36s
+  |-- epoch   550/1550 | train 0.09553 | val 0.11668 | val R2 0.8831 | peak 2.36 pts | best 0.11526 @ 340 | 0m 40s
+  |-- epoch   600/1550 | train 0.09146 | val 0.11974 | val R2 0.8800 | peak 2.46 pts | best 0.11224 @ 587 | 0m 43s
+  |-- epoch   650/1550 | train 0.08801 | val 0.11051 | val R2 0.8893 | peak 2.28 pts | best 0.11016 @ 647 | 0m 47s
+  |-- epoch   700/1550 | train 0.08587 | val 0.10851 | val R2 0.8913 | peak 2.26 pts | best 0.10851 @ 700 | 0m 51s
+  |-- epoch   750/1550 | train 0.08482 | val 0.10827 | val R2 0.8915 | peak 2.25 pts | best 0.10823 @ 739 | 0m 54s
+  |-- epoch   800/1550 | train 0.10014 | val 0.12002 | val R2 0.8798 | peak 2.58 pts | best 0.10823 @ 739 | 0m 58s
+  |-- epoch   850/1550 | train 0.10093 | val 0.12095 | val R2 0.8788 | peak 2.43 pts | best 0.10823 @ 739 | 1m 02s
+  |-- epoch   900/1550 | train 0.09863 | val 0.11885 | val R2 0.8809 | peak 2.41 pts | best 0.10823 @ 739 | 1m 05s
+  |-- epoch   950/1550 | train 0.09819 | val 0.11821 | val R2 0.8816 | peak 2.36 pts | best 0.10823 @ 739 | 1m 09s
+  |-- epoch  1000/1550 | train 0.09648 | val 0.11852 | val R2 0.8813 | peak 2.33 pts | best 0.10823 @ 739 | 1m 13s
+  |-- epoch  1050/1550 | train 0.09455 | val 0.11479 | val R2 0.8850 | peak 2.38 pts | best 0.10823 @ 739 | 1m 17s
+  |-- epoch  1100/1550 | train 0.09231 | val 0.11358 | val R2 0.8862 | peak 2.25 pts | best 0.10823 @ 739 | 1m 21s
+  |-- epoch  1150/1550 | train 0.09050 | val 0.11318 | val R2 0.8866 | peak 2.34 pts | best 0.10823 @ 739 | 1m 25s
+  |-- epoch  1200/1550 | train 0.08829 | val 0.11097 | val R2 0.8888 | peak 2.26 pts | best 0.10823 @ 739 | 1m 29s
+  |-- epoch  1250/1550 | train 0.08736 | val 0.10689 | val R2 0.8929 | peak 2.20 pts | best 0.10689 @ 1250 | 1m 32s
+  |-- epoch  1300/1550 | train 0.08501 | val 0.10745 | val R2 0.8924 | peak 2.26 pts | best 0.10621 @ 1299 | 1m 36s
+  |-- epoch  1350/1550 | train 0.08366 | val 0.10567 | val R2 0.8941 | peak 2.34 pts | best 0.10514 @ 1328 | 1m 39s
+  |-- epoch  1400/1550 | train 0.08249 | val 0.10546 | val R2 0.8943 | peak 2.23 pts | best 0.10446 @ 1377 | 1m 43s
+  |-- epoch  1450/1550 | train 0.08141 | val 0.10384 | val R2 0.8960 | peak 2.20 pts | best 0.10384 @ 1450 | 1m 46s
+  |-- epoch  1500/1550 | train 0.08082 | val 0.10396 | val R2 0.8958 | peak 2.19 pts | best 0.10370 @ 1476 | 1m 50s
+  |-- epoch  1550/1550 | train 0.08058 | val 0.10376 | val R2 0.8961 | peak 2.19 pts | best 0.10370 @ 1476 | 1m 53s
+[DONE]    mlp_seed1: best val 0.103701 at epoch 1476 (1m 53s)
+------------------------------------------------------------------------
+[STAGE]   forward run 6/20
+[TRAIN]   resmlp_seed1 | 1550 epochs | 1,312,744 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.77511 | val 0.62255 | val R2 0.3763 | peak 12.77 pts | best 0.62255 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.12045 | val 0.12519 | val R2 0.8746 | peak 2.54 pts | best 0.12491 @ 49 | 0m 07s
+  |-- epoch   100/1550 | train 0.11413 | val 0.11448 | val R2 0.8853 | peak 2.54 pts | best 0.11201 @ 99 | 0m 14s
+  |-- epoch   150/1550 | train 0.07471 | val 0.08197 | val R2 0.9179 | peak 1.86 pts | best 0.08153 @ 146 | 0m 22s
+  |-- epoch   200/1550 | train 0.09486 | val 0.09077 | val R2 0.9091 | peak 2.13 pts | best 0.08153 @ 146 | 0m 29s
+  |-- epoch   250/1550 | train 0.07288 | val 0.07258 | val R2 0.9273 | peak 1.91 pts | best 0.07254 @ 243 | 0m 37s
+  |-- epoch   300/1550 | train 0.05682 | val 0.06214 | val R2 0.9377 | peak 1.66 pts | best 0.06170 @ 289 | 0m 45s
+  |-- epoch   350/1550 | train 0.04950 | val 0.05648 | val R2 0.9434 | peak 1.45 pts | best 0.05613 @ 334 | 0m 52s
+  |-- epoch   400/1550 | train 0.07592 | val 0.08685 | val R2 0.9130 | peak 2.15 pts | best 0.05613 @ 334 | 1m 00s
+  |-- epoch   450/1550 | train 0.07951 | val 0.10434 | val R2 0.8955 | peak 2.41 pts | best 0.05613 @ 334 | 1m 07s
+  |-- epoch   500/1550 | train 0.06756 | val 0.06501 | val R2 0.9349 | peak 1.61 pts | best 0.05613 @ 334 | 1m 15s
+  |-- epoch   550/1550 | train 0.06085 | val 0.05607 | val R2 0.9438 | peak 1.50 pts | best 0.05607 @ 550 | 1m 22s
+  |-- epoch   600/1550 | train 0.05303 | val 0.06056 | val R2 0.9393 | peak 1.65 pts | best 0.05223 @ 590 | 1m 29s
+  |-- epoch   650/1550 | train 0.04604 | val 0.05216 | val R2 0.9477 | peak 1.40 pts | best 0.04942 @ 642 | 1m 37s
+  |-- epoch   700/1550 | train 0.04129 | val 0.04888 | val R2 0.9510 | peak 1.31 pts | best 0.04788 @ 672 | 1m 44s
+  |-- epoch   750/1550 | train 0.04013 | val 0.04756 | val R2 0.9524 | peak 1.28 pts | best 0.04677 @ 726 | 1m 52s
+  |-- epoch   800/1550 | train 0.07550 | val 0.07977 | val R2 0.9201 | peak 2.07 pts | best 0.04677 @ 726 | 2m 00s
+  |-- epoch   850/1550 | train 0.07333 | val 0.06992 | val R2 0.9300 | peak 1.79 pts | best 0.04677 @ 726 | 2m 07s
+  |-- epoch   900/1550 | train 0.06600 | val 0.07048 | val R2 0.9294 | peak 1.85 pts | best 0.04677 @ 726 | 2m 14s
+  |-- epoch   950/1550 | train 0.06474 | val 0.06263 | val R2 0.9373 | peak 1.72 pts | best 0.04677 @ 726 | 2m 21s
+  |-- epoch  1000/1550 | train 0.06273 | val 0.05879 | val R2 0.9411 | peak 1.52 pts | best 0.04677 @ 726 | 2m 29s
+  |-- epoch  1050/1550 | train 0.05896 | val 0.06099 | val R2 0.9389 | peak 1.68 pts | best 0.04677 @ 726 | 2m 36s
+  |-- epoch  1100/1550 | train 0.05559 | val 0.06094 | val R2 0.9390 | peak 1.69 pts | best 0.04677 @ 726 | 2m 43s
+  |-- epoch  1150/1550 | train 0.05278 | val 0.06495 | val R2 0.9349 | peak 1.67 pts | best 0.04677 @ 726 | 2m 50s
+  |-- epoch  1200/1550 | train 0.04759 | val 0.05472 | val R2 0.9452 | peak 1.52 pts | best 0.04677 @ 726 | 2m 57s
+  |-- epoch  1250/1550 | train 0.04542 | val 0.05001 | val R2 0.9499 | peak 1.37 pts | best 0.04396 @ 1235 | 3m 04s
+  |-- epoch  1300/1550 | train 0.04227 | val 0.04605 | val R2 0.9539 | peak 1.41 pts | best 0.04396 @ 1235 | 3m 12s
+  |-- epoch  1350/1550 | train 0.03858 | val 0.04451 | val R2 0.9554 | peak 1.31 pts | best 0.04217 @ 1347 | 3m 19s
+  |-- epoch  1400/1550 | train 0.03668 | val 0.04250 | val R2 0.9574 | peak 1.28 pts | best 0.04166 @ 1398 | 3m 27s
+  |-- epoch  1450/1550 | train 0.03523 | val 0.04119 | val R2 0.9587 | peak 1.24 pts | best 0.04071 @ 1436 | 3m 34s
+  |-- epoch  1500/1550 | train 0.03397 | val 0.04070 | val R2 0.9592 | peak 1.22 pts | best 0.04030 @ 1486 | 3m 41s
+  |-- epoch  1550/1550 | train 0.03363 | val 0.04093 | val R2 0.9590 | peak 1.22 pts | best 0.04030 @ 1486 | 3m 49s
+[DONE]    resmlp_seed1: best val 0.040302 at epoch 1486 (3m 49s)
+------------------------------------------------------------------------
+[STAGE]   forward run 7/20
+[TRAIN]   cnn_seed1 | 1550 epochs | 1,105,153 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 1.00007 | val 0.99817 | val R2 0.0000 | peak 297.09 pts | best 0.99817 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.99987 | val 0.99806 | val R2 0.0001 | peak 534.93 pts | best 0.99806 @ 43 | 0m 14s
+  |-- epoch   100/1550 | train 0.99979 | val 0.99797 | val R2 0.0002 | peak 533.93 pts | best 0.99797 @ 100 | 0m 29s
+  |-- epoch   150/1550 | train 0.99974 | val 0.99793 | val R2 0.0003 | peak 534.93 pts | best 0.99793 @ 140 | 0m 43s
+  |-- epoch   200/1550 | train 0.99971 | val 0.99789 | val R2 0.0003 | peak 534.93 pts | best 0.99789 @ 197 | 0m 58s
+  |-- epoch   250/1550 | train 0.99970 | val 0.99788 | val R2 0.0003 | peak 533.93 pts | best 0.99788 @ 243 | 1m 12s
+  |-- epoch   300/1550 | train 0.99968 | val 0.99788 | val R2 0.0003 | peak 534.93 pts | best 0.99787 @ 295 | 1m 27s
+  |-- epoch   350/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 534.93 pts | best 0.99787 @ 333 | 1m 41s
+  |-- epoch   400/1550 | train 0.99970 | val 0.99788 | val R2 0.0003 | peak 456.07 pts | best 0.99787 @ 333 | 1m 55s
+  |-- epoch   450/1550 | train 0.99969 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99787 @ 449 | 2m 10s
+  |-- epoch   500/1550 | train 0.99969 | val 0.99790 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 490 | 2m 24s
+  |-- epoch   550/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 543 | 2m 39s
+  |-- epoch   600/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 566 | 2m 53s
+  |-- epoch   650/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 637 | 3m 08s
+  |-- epoch   700/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 698 | 3m 22s
+  |-- epoch   750/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 698 | 3m 36s
+  |-- epoch   800/1550 | train 0.99968 | val 0.99789 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 698 | 3m 51s
+  |-- epoch   850/1550 | train 0.99969 | val 0.99788 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 698 | 4m 05s
+  |-- epoch   900/1550 | train 0.99969 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 698 | 4m 19s
+  |-- epoch   950/1550 | train 0.99968 | val 0.99786 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 698 | 4m 34s
+  |-- epoch  1000/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 698 | 4m 48s
+  |-- epoch  1050/1550 | train 0.99968 | val 0.99788 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 698 | 5m 03s
+  |-- epoch  1100/1550 | train 0.99968 | val 0.99788 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1075 | 5m 17s
+  |-- epoch  1150/1550 | train 0.99968 | val 0.99786 | val R2 0.0003 | peak 532.93 pts | best 0.99786 @ 1143 | 5m 32s
+  |-- epoch  1200/1550 | train 0.99968 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1143 | 5m 46s
+  |-- epoch  1250/1550 | train 0.99968 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 1143 | 6m 01s
+  |-- epoch  1300/1550 | train 0.99967 | val 0.99787 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 1294 | 6m 15s
+  |-- epoch  1350/1550 | train 0.99967 | val 0.99787 | val R2 0.0003 | peak 532.93 pts | best 0.99786 @ 1322 | 6m 30s
+  |-- epoch  1400/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1390 | 6m 44s
+  |-- epoch  1450/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1437 | 6m 59s
+  |-- epoch  1500/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1437 | 7m 13s
+  |-- epoch  1550/1550 | train 0.99967 | val 0.99786 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 1437 | 7m 28s
+[DONE]    cnn_seed1: best val 0.997857 at epoch 1437 (7m 28s)
+------------------------------------------------------------------------
+[STAGE]   forward run 8/20
+[TRAIN]   specvit_seed1 | 1550 epochs | 797,384 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.92207 | val 0.82057 | val R2 0.1779 | peak 34.78 pts | best 0.82057 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.19915 | val 0.19347 | val R2 0.8062 | peak 3.77 pts | best 0.17992 @ 36 | 0m 34s
+  |-- epoch   100/1550 | train 0.18662 | val 0.19358 | val R2 0.8061 | peak 3.92 pts | best 0.16733 @ 86 | 1m 05s
+  |-- epoch   150/1550 | train 0.15400 | val 0.16124 | val R2 0.8385 | peak 3.50 pts | best 0.15559 @ 117 | 1m 43s
+  |-- epoch   200/1550 | train 0.16693 | val 0.15842 | val R2 0.8413 | peak 3.56 pts | best 0.14352 @ 196 | 2m 19s
+  |-- epoch   250/1550 | train 0.13154 | val 0.13784 | val R2 0.8619 | peak 2.99 pts | best 0.10801 @ 247 | 2m 50s
+  |-- epoch   300/1550 | train 0.10633 | val 0.11197 | val R2 0.8878 | peak 2.70 pts | best 0.09328 @ 276 | 3m 20s
+  |-- epoch   350/1550 | train 0.09818 | val 0.10051 | val R2 0.8993 | peak 2.55 pts | best 0.09328 @ 276 | 3m 51s
+  |-- epoch   400/1550 | train 0.14185 | val 0.12942 | val R2 0.8703 | peak 2.80 pts | best 0.09328 @ 276 | 4m 21s
+  |-- epoch   450/1550 | train 0.12340 | val 0.13158 | val R2 0.8682 | peak 2.87 pts | best 0.09328 @ 276 | 4m 53s
+  |-- epoch   500/1550 | train 0.11540 | val 0.16984 | val R2 0.8299 | peak 3.84 pts | best 0.09328 @ 276 | 5m 24s
+  |-- epoch   550/1550 | train 0.10362 | val 0.12665 | val R2 0.8731 | peak 3.15 pts | best 0.08961 @ 548 | 5m 55s
+  |-- epoch   600/1550 | train 0.09675 | val 0.12718 | val R2 0.8726 | peak 3.02 pts | best 0.08961 @ 548 | 6m 25s
+  |-- epoch   650/1550 | train 0.08816 | val 0.10486 | val R2 0.8950 | peak 2.60 pts | best 0.08702 @ 630 | 6m 56s
+  |-- epoch   700/1550 | train 0.08100 | val 0.09717 | val R2 0.9027 | peak 2.50 pts | best 0.08559 @ 685 | 7m 31s
+  |-- epoch   750/1550 | train 0.08014 | val 0.09158 | val R2 0.9083 | peak 2.37 pts | best 0.08559 @ 685 | 8m 01s
+  |-- epoch   800/1550 | train 0.11476 | val 0.11294 | val R2 0.8869 | peak 2.63 pts | best 0.08559 @ 685 | 8m 32s
+  |-- epoch   850/1550 | train 0.11229 | val 0.13284 | val R2 0.8669 | peak 2.89 pts | best 0.08559 @ 685 | 9m 03s
+  |-- epoch   900/1550 | train 0.10743 | val 0.13933 | val R2 0.8604 | peak 3.16 pts | best 0.08559 @ 685 | 9m 33s
+  |-- epoch   950/1550 | train 0.10961 | val 0.12392 | val R2 0.8759 | peak 2.83 pts | best 0.08559 @ 685 | 10m 04s
+  |-- epoch  1000/1550 | train 0.10007 | val 0.11999 | val R2 0.8798 | peak 2.76 pts | best 0.08559 @ 685 | 10m 41s
+  |-- epoch  1050/1550 | train 0.09926 | val 0.12811 | val R2 0.8717 | peak 2.96 pts | best 0.08559 @ 685 | 11m 11s
+  |-- epoch  1100/1550 | train 0.09651 | val 0.13661 | val R2 0.8631 | peak 3.19 pts | best 0.08218 @ 1099 | 11m 42s
+  |-- epoch  1150/1550 | train 0.09018 | val 0.10940 | val R2 0.8904 | peak 2.60 pts | best 0.08218 @ 1099 | 12m 12s
+  |-- epoch  1200/1550 | train 0.08524 | val 0.11937 | val R2 0.8804 | peak 2.80 pts | best 0.08218 @ 1099 | 12m 42s
+  |-- epoch  1250/1550 | train 0.08349 | val 0.10565 | val R2 0.8942 | peak 2.50 pts | best 0.08218 @ 1099 | 13m 12s
+  |-- epoch  1300/1550 | train 0.07946 | val 0.11065 | val R2 0.8892 | peak 2.68 pts | best 0.08218 @ 1099 | 13m 43s
+  |-- epoch  1350/1550 | train 0.07574 | val 0.10873 | val R2 0.8911 | peak 2.69 pts | best 0.08218 @ 1099 | 14m 13s
+  |-- epoch  1400/1550 | train 0.07385 | val 0.10798 | val R2 0.8918 | peak 2.68 pts | best 0.08218 @ 1099 | 14m 43s
+  |-- epoch  1450/1550 | train 0.07191 | val 0.11603 | val R2 0.8838 | peak 2.83 pts | best 0.08218 @ 1099 | 15m 14s
+  |-- epoch  1500/1550 | train 0.07142 | val 0.09697 | val R2 0.9029 | peak 2.47 pts | best 0.08218 @ 1099 | 15m 44s
+  |-- epoch  1550/1550 | train 0.06940 | val 0.09698 | val R2 0.9028 | peak 2.45 pts | best 0.08218 @ 1099 | 16m 15s
+[DONE]    specvit_seed1: best val 0.082179 at epoch 1099 (16m 15s)
+------------------------------------------------------------------------
+[STAGE]   forward run 9/20
+[TRAIN]   mlp_seed2 | 1550 epochs | 1,041,384 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.78771 | val 0.65125 | val R2 0.3476 | peak 12.76 pts | best 0.65125 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.14937 | val 0.16707 | val R2 0.8326 | peak 2.86 pts | best 0.16704 @ 49 | 0m 04s
+  |-- epoch   100/1550 | train 0.12169 | val 0.14330 | val R2 0.8564 | peak 2.61 pts | best 0.14032 @ 98 | 0m 08s
+  |-- epoch   150/1550 | train 0.10580 | val 0.12874 | val R2 0.8710 | peak 2.48 pts | best 0.12873 @ 145 | 0m 13s
+  |-- epoch   200/1550 | train 0.11340 | val 0.13358 | val R2 0.8662 | peak 2.58 pts | best 0.12873 @ 145 | 0m 16s
+  |-- epoch   250/1550 | train 0.10292 | val 0.12494 | val R2 0.8748 | peak 2.43 pts | best 0.12494 @ 250 | 0m 20s
+  |-- epoch   300/1550 | train 0.09517 | val 0.11970 | val R2 0.8801 | peak 2.36 pts | best 0.11857 @ 297 | 0m 24s
+  |-- epoch   350/1550 | train 0.09187 | val 0.11632 | val R2 0.8835 | peak 2.33 pts | best 0.11628 @ 344 | 0m 28s
+  |-- epoch   400/1550 | train 0.10529 | val 0.13083 | val R2 0.8689 | peak 2.75 pts | best 0.11628 @ 344 | 0m 31s
+  |-- epoch   450/1550 | train 0.10258 | val 0.12159 | val R2 0.8782 | peak 2.54 pts | best 0.11628 @ 344 | 0m 35s
+  |-- epoch   500/1550 | train 0.09791 | val 0.12085 | val R2 0.8789 | peak 2.38 pts | best 0.11628 @ 344 | 0m 38s
+  |-- epoch   550/1550 | train 0.09442 | val 0.12166 | val R2 0.8781 | peak 2.34 pts | best 0.11561 @ 544 | 0m 42s
+  |-- epoch   600/1550 | train 0.09023 | val 0.11375 | val R2 0.8860 | peak 2.41 pts | best 0.11227 @ 597 | 0m 46s
+  |-- epoch   650/1550 | train 0.08709 | val 0.11146 | val R2 0.8883 | peak 2.27 pts | best 0.11059 @ 647 | 0m 49s
+  |-- epoch   700/1550 | train 0.08496 | val 0.10964 | val R2 0.8902 | peak 2.24 pts | best 0.10958 @ 695 | 0m 53s
+  |-- epoch   750/1550 | train 0.08408 | val 0.10923 | val R2 0.8906 | peak 2.26 pts | best 0.10906 @ 716 | 0m 56s
+  |-- epoch   800/1550 | train 0.09817 | val 0.12074 | val R2 0.8790 | peak 2.45 pts | best 0.10906 @ 716 | 1m 00s
+  |-- epoch   850/1550 | train 0.09889 | val 0.12504 | val R2 0.8747 | peak 2.39 pts | best 0.10906 @ 716 | 1m 03s
+  |-- epoch   900/1550 | train 0.09682 | val 0.11935 | val R2 0.8804 | peak 2.36 pts | best 0.10906 @ 716 | 1m 07s
+  |-- epoch   950/1550 | train 0.09554 | val 0.11583 | val R2 0.8840 | peak 2.44 pts | best 0.10906 @ 716 | 1m 10s
+  |-- epoch  1000/1550 | train 0.09353 | val 0.11729 | val R2 0.8825 | peak 2.37 pts | best 0.10906 @ 716 | 1m 14s
+  |-- epoch  1050/1550 | train 0.09150 | val 0.11332 | val R2 0.8865 | peak 2.29 pts | best 0.10906 @ 716 | 1m 17s
+  |-- epoch  1100/1550 | train 0.09159 | val 0.11396 | val R2 0.8858 | peak 2.30 pts | best 0.10906 @ 716 | 1m 21s
+  |-- epoch  1150/1550 | train 0.08983 | val 0.11026 | val R2 0.8895 | peak 2.31 pts | best 0.10906 @ 716 | 1m 24s
+  |-- epoch  1200/1550 | train 0.08703 | val 0.10969 | val R2 0.8901 | peak 2.23 pts | best 0.10896 @ 1180 | 1m 28s
+  |-- epoch  1250/1550 | train 0.08491 | val 0.10816 | val R2 0.8916 | peak 2.24 pts | best 0.10763 @ 1249 | 1m 31s
+  |-- epoch  1300/1550 | train 0.08405 | val 0.10729 | val R2 0.8925 | peak 2.22 pts | best 0.10653 @ 1294 | 1m 35s
+  |-- epoch  1350/1550 | train 0.08231 | val 0.10646 | val R2 0.8933 | peak 2.20 pts | best 0.10552 @ 1343 | 1m 38s
+  |-- epoch  1400/1550 | train 0.08146 | val 0.10539 | val R2 0.8944 | peak 2.21 pts | best 0.10504 @ 1383 | 1m 42s
+  |-- epoch  1450/1550 | train 0.08057 | val 0.10463 | val R2 0.8952 | peak 2.22 pts | best 0.10463 @ 1450 | 1m 45s
+  |-- epoch  1500/1550 | train 0.08003 | val 0.10442 | val R2 0.8954 | peak 2.20 pts | best 0.10425 @ 1495 | 1m 49s
+  |-- epoch  1550/1550 | train 0.07981 | val 0.10435 | val R2 0.8955 | peak 2.19 pts | best 0.10425 @ 1495 | 1m 52s
+[DONE]    mlp_seed2: best val 0.104246 at epoch 1495 (1m 52s)
+------------------------------------------------------------------------
+[STAGE]   forward run 10/20
+[TRAIN]   resmlp_seed2 | 1550 epochs | 1,312,744 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 0.77682 | val 0.61185 | val R2 0.3870 | peak 14.28 pts | best 0.61185 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.11655 | val 0.12050 | val R2 0.8793 | peak 2.43 pts | best 0.12050 @ 50 | 0m 09s
+  |-- epoch   100/1550 | train 0.10008 | val 0.09429 | val R2 0.9055 | peak 2.33 pts | best 0.08955 @ 99 | 0m 18s
+  |-- epoch   150/1550 | train 0.06474 | val 0.06831 | val R2 0.9316 | peak 1.61 pts | best 0.06813 @ 148 | 0m 28s
+  |-- epoch   200/1550 | train 0.09196 | val 0.08620 | val R2 0.9136 | peak 1.96 pts | best 0.06813 @ 148 | 0m 38s
+  |-- epoch   250/1550 | train 0.07163 | val 0.07499 | val R2 0.9249 | peak 1.89 pts | best 0.06651 @ 246 | 0m 48s
+  |-- epoch   300/1550 | train 0.05601 | val 0.05735 | val R2 0.9425 | peak 1.45 pts | best 0.05735 @ 300 | 0m 57s
+  |-- epoch   350/1550 | train 0.04829 | val 0.05383 | val R2 0.9461 | peak 1.40 pts | best 0.05335 @ 328 | 1m 06s
+  |-- epoch   400/1550 | train 0.08124 | val 0.08973 | val R2 0.9101 | peak 2.14 pts | best 0.05335 @ 328 | 1m 13s
+  |-- epoch   450/1550 | train 0.07661 | val 0.07994 | val R2 0.9199 | peak 1.99 pts | best 0.05335 @ 328 | 1m 20s
+  |-- epoch   500/1550 | train 0.07155 | val 0.07367 | val R2 0.9262 | peak 1.84 pts | best 0.05335 @ 328 | 1m 28s
+  |-- epoch   550/1550 | train 0.06079 | val 0.06244 | val R2 0.9374 | peak 1.58 pts | best 0.05335 @ 328 | 1m 35s
+  |-- epoch   600/1550 | train 0.05363 | val 0.06189 | val R2 0.9380 | peak 1.56 pts | best 0.05294 @ 598 | 1m 42s
+  |-- epoch   650/1550 | train 0.04702 | val 0.05342 | val R2 0.9465 | peak 1.42 pts | best 0.04955 @ 637 | 1m 50s
+  |-- epoch   700/1550 | train 0.04195 | val 0.04947 | val R2 0.9504 | peak 1.34 pts | best 0.04812 @ 673 | 1m 57s
+  |-- epoch   750/1550 | train 0.04017 | val 0.04786 | val R2 0.9521 | peak 1.30 pts | best 0.04737 @ 707 | 2m 04s
+  |-- epoch   800/1550 | train 0.07360 | val 0.06544 | val R2 0.9344 | peak 1.60 pts | best 0.04737 @ 707 | 2m 12s
+  |-- epoch   850/1550 | train 0.06762 | val 0.06603 | val R2 0.9339 | peak 1.79 pts | best 0.04737 @ 707 | 2m 19s
+  |-- epoch   900/1550 | train 0.06536 | val 0.06827 | val R2 0.9316 | peak 1.77 pts | best 0.04737 @ 707 | 2m 26s
+  |-- epoch   950/1550 | train 0.06466 | val 0.07959 | val R2 0.9203 | peak 2.04 pts | best 0.04737 @ 707 | 2m 33s
+  |-- epoch  1000/1550 | train 0.06066 | val 0.05772 | val R2 0.9422 | peak 1.54 pts | best 0.04737 @ 707 | 2m 41s
+  |-- epoch  1050/1550 | train 0.05624 | val 0.05958 | val R2 0.9403 | peak 1.59 pts | best 0.04737 @ 707 | 2m 48s
+  |-- epoch  1100/1550 | train 0.05373 | val 0.05163 | val R2 0.9483 | peak 1.45 pts | best 0.04737 @ 707 | 2m 56s
+  |-- epoch  1150/1550 | train 0.05485 | val 0.05440 | val R2 0.9455 | peak 1.60 pts | best 0.04737 @ 707 | 3m 03s
+  |-- epoch  1200/1550 | train 0.04634 | val 0.05143 | val R2 0.9485 | peak 1.46 pts | best 0.04737 @ 707 | 3m 11s
+  |-- epoch  1250/1550 | train 0.04483 | val 0.04914 | val R2 0.9508 | peak 1.38 pts | best 0.04562 @ 1242 | 3m 18s
+  |-- epoch  1300/1550 | train 0.04021 | val 0.04232 | val R2 0.9576 | peak 1.32 pts | best 0.04226 @ 1287 | 3m 26s
+  |-- epoch  1350/1550 | train 0.03774 | val 0.04376 | val R2 0.9562 | peak 1.24 pts | best 0.04134 @ 1346 | 3m 33s
+  |-- epoch  1400/1550 | train 0.03571 | val 0.04148 | val R2 0.9584 | peak 1.22 pts | best 0.04006 @ 1391 | 3m 41s
+  |-- epoch  1450/1550 | train 0.03457 | val 0.04125 | val R2 0.9587 | peak 1.21 pts | best 0.03936 @ 1435 | 3m 48s
+  |-- epoch  1500/1550 | train 0.03334 | val 0.03958 | val R2 0.9603 | peak 1.16 pts | best 0.03936 @ 1435 | 3m 55s
+  |-- epoch  1550/1550 | train 0.03308 | val 0.03967 | val R2 0.9603 | peak 1.16 pts | best 0.03924 @ 1503 | 4m 03s
+[DONE]    resmlp_seed2: best val 0.039243 at epoch 1503 (4m 03s)
+------------------------------------------------------------------------
+[STAGE]   forward run 11/20
+[TRAIN]   cnn_seed2 | 1550 epochs | 1,105,153 params | train 8800 | val 1100 | cuda
+  |-- epoch     1/1550 | train 1.00001 | val 0.99817 | val R2 0.0000 | peak 528.60 pts | best 0.99817 @ 1 | 0m 00s
+  |-- epoch    50/1550 | train 0.99986 | val 0.99805 | val R2 0.0001 | peak 534.93 pts | best 0.99805 @ 47 | 0m 14s
+  |-- epoch   100/1550 | train 0.99976 | val 0.99794 | val R2 0.0002 | peak 456.07 pts | best 0.99794 @ 100 | 0m 29s
+  |-- epoch   150/1550 | train 0.99972 | val 0.99791 | val R2 0.0003 | peak 534.93 pts | best 0.99791 @ 142 | 0m 43s
+  |-- epoch   200/1550 | train 0.99971 | val 0.99794 | val R2 0.0003 | peak 533.93 pts | best 0.99788 @ 191 | 0m 58s
+  |-- epoch   250/1550 | train 0.99969 | val 0.99790 | val R2 0.0003 | peak 533.93 pts | best 0.99787 @ 249 | 1m 12s
+  |-- epoch   300/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 534.93 pts | best 0.99787 @ 298 | 1m 27s
+  |-- epoch   350/1550 | train 0.99968 | val 0.99787 | val R2 0.0003 | peak 534.93 pts | best 0.99787 @ 329 | 1m 41s
+  |-- epoch   400/1550 | train 0.99972 | val 0.99789 | val R2 0.0003 | peak 456.07 pts | best 0.99787 @ 329 | 1m 56s
+  |-- epoch   450/1550 | train 0.99970 | val 0.99792 | val R2 0.0003 | peak 456.07 pts | best 0.99786 @ 437 | 2m 10s
+  |-- epoch   500/1550 | train 0.99970 | val 0.99791 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 499 | 2m 24s
+  |-- epoch   550/1550 | train 0.99968 | val 0.99791 | val R2 0.0003 | peak 534.93 pts | best 0.99786 @ 541 | 2m 39s
+  |-- epoch   600/1550 | train 0.99969 | val 0.99786 | val R2 0.0003 | peak 533.93 pts | best 0.99786 @ 572 | 2m 53s
+===== interrupted by the user (Ctrl+C)

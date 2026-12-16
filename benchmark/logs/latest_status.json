@@ -1,36 +1,23 @@
 {
-  "run": "run1",
-  "run_id": "run1_20261216_114615",
-  "started": "2026-12-16 11:46:15",
+  "run": "run2",
+  "run_id": "run2_20261216_114828",
+  "started": "2026-12-16 11:48:28",
   "stages_planned": [
-    "s1",
-    "s2"
+    "s3"
   ],
   "stages": [
     {
       "stage": "s0",
       "title": "preflight",
       "result": "OK",
-      "seconds": 5
+      "seconds": 4
     },
     {
       "stage": "smoke",
       "result": "OK",
-      "seconds": 23
-    },
-    {
-      "stage": "s1",
-      "title": "data snapshot and split",
-      "result": "OK",
-      "seconds": 0
-    },
-    {
-      "stage": "s2",
-      "title": "classical ML baselines",
-      "result": "OK",
-      "seconds": 2
+      "seconds": 29
     }
   ],
-  "state": "FINISHED",
-  "elapsed_seconds": 35
+  "state": "INTERRUPTED (Ctrl+C)",
+  "elapsed_seconds": 4152
 }

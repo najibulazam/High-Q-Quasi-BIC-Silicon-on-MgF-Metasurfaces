@@ -1,0 +1,13 @@
+{
+  "model": "cnn",
+  "kind": "forward",
+  "seed": 42,
+  "train_frac": 1.0,
+  "n_train": 8800,
+  "best_val_loss": 0.9978548884391785,
+  "best_epoch": 1445,
+  "epochs": 1550,
+  "n_params": 1105153,
+  "train_seconds": 447.7783010005951,
+  "device": "cuda"
+}

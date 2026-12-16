@@ -1,0 +1,13 @@
+{
+  "model": "mlp",
+  "kind": "forward",
+  "seed": 2,
+  "train_frac": 1.0,
+  "n_train": 8800,
+  "best_val_loss": 0.1042461022734642,
+  "best_epoch": 1495,
+  "epochs": 1550,
+  "n_params": 1041384,
+  "train_seconds": 112.5793993473053,
+  "device": "cuda"
+}

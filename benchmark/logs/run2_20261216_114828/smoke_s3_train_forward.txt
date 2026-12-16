@@ -1,0 +1,55 @@
+===== 2026-12-16 11:48:55 | mode smoke | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s3_train_forward.py
+========================================================================
+ [FORWARD] Forward-model training
+========================================================================
+------------------------------------------------------------------------
+[STAGE]   forward run 1/8
+[TRAIN]   specvit_seed42 | 6 epochs | 797,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 0.99491 | val 0.96212 | val R2 0.0314 | peak 114.77 pts | best 0.96212 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.91608 | val 0.92656 | val R2 0.0672 | peak 96.30 pts | best 0.92656 @ 6 | 0m 00s
+[DONE]    specvit_seed42: best val 0.926558 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 2/8
+[TRAIN]   mlp_seed42 | 6 epochs | 1,041,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 0.98250 | val 0.94459 | val R2 0.0490 | peak 50.23 pts | best 0.94459 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.83814 | val 0.85647 | val R2 0.1377 | peak 37.42 pts | best 0.85647 @ 6 | 0m 00s
+[DONE]    mlp_seed42: best val 0.856472 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 3/8
+[TRAIN]   resmlp_seed42 | 6 epochs | 1,312,744 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 1.14409 | val 0.94646 | val R2 0.0471 | peak 42.18 pts | best 0.94646 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.80738 | val 0.81289 | val R2 0.1816 | peak 29.78 pts | best 0.81289 @ 6 | 0m 00s
+[DONE]    resmlp_seed42: best val 0.812892 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 4/8
+[TRAIN]   cnn_seed42 | 6 epochs | 1,105,153 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 1.00027 | val 0.99327 | val R2 -0.0000 | peak 208.30 pts | best 0.99327 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.99998 | val 0.99325 | val R2 0.0000 | peak 513.30 pts | best 0.99325 @ 6 | 0m 00s
+[DONE]    cnn_seed42: best val 0.993253 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 5/8
+[TRAIN]   mlp_seed1 | 6 epochs | 1,041,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 0.98040 | val 0.94482 | val R2 0.0488 | peak 76.57 pts | best 0.94482 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.83879 | val 0.85785 | val R2 0.1363 | peak 47.20 pts | best 0.85785 @ 6 | 0m 00s
+[DONE]    mlp_seed1: best val 0.857849 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 6/8
+[TRAIN]   resmlp_seed1 | 6 epochs | 1,312,744 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 1.14153 | val 0.94862 | val R2 0.0449 | peak 42.30 pts | best 0.94862 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.80962 | val 0.81679 | val R2 0.1777 | peak 26.28 pts | best 0.81679 @ 6 | 0m 00s
+[DONE]    resmlp_seed1: best val 0.816790 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 7/8
+[TRAIN]   cnn_seed1 | 6 epochs | 1,105,153 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 1.00096 | val 0.99325 | val R2 0.0000 | peak 296.50 pts | best 0.99325 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 1.00000 | val 0.99330 | val R2 -0.0000 | peak 543.07 pts | best 0.99325 @ 1 | 0m 00s
+[DONE]    cnn_seed1: best val 0.993253 at epoch 1 (0m 00s)
+------------------------------------------------------------------------
+[STAGE]   forward run 8/8
+[TRAIN]   specvit_seed1 | 6 epochs | 797,384 params | train 480 | val 60 | cuda
+  |-- epoch     1/6 | train 0.99262 | val 0.96181 | val R2 0.0317 | peak 135.80 pts | best 0.96181 @ 1 | 0m 00s
+  |-- epoch     6/6 | train 0.91529 | val 0.92465 | val R2 0.0691 | peak 83.95 pts | best 0.92465 @ 6 | 0m 00s
+[DONE]    specvit_seed1: best val 0.924646 at epoch 6 (0m 00s)
+------------------------------------------------------------------------
+[DONE]    forward stage finished: 8 runs (0m 06s)
+===== exit code 0 after 7s

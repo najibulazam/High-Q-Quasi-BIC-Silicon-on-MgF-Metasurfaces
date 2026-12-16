@@ -1,0 +1,13 @@
+{
+  "model": "resmlp",
+  "kind": "forward",
+  "seed": 42,
+  "train_frac": 1.0,
+  "n_train": 8800,
+  "best_val_loss": 0.04121895134449005,
+  "best_epoch": 1549,
+  "epochs": 1550,
+  "n_params": 1312744,
+  "train_seconds": 245.74997735023499,
+  "device": "cuda"
+}

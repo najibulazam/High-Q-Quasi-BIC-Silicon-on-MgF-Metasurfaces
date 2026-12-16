@@ -1,0 +1,13 @@
+{
+  "model": "specvit",
+  "kind": "forward",
+  "seed": 1,
+  "train_frac": 1.0,
+  "n_train": 8800,
+  "best_val_loss": 0.08217863738536835,
+  "best_epoch": 1099,
+  "epochs": 1550,
+  "n_params": 797384,
+  "train_seconds": 975.2215602397919,
+  "device": "cuda"
+}
