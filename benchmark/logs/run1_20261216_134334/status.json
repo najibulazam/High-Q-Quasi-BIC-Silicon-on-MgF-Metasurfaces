@@ -23,8 +23,14 @@
       "title": "data snapshot and split",
       "result": "OK",
       "seconds": 0
+    },
+    {
+      "stage": "s2",
+      "title": "classical ML baselines",
+      "result": "OK",
+      "seconds": 2872
     }
   ],
   "state": "running",
-  "elapsed_seconds": 30
+  "elapsed_seconds": 2904
 }

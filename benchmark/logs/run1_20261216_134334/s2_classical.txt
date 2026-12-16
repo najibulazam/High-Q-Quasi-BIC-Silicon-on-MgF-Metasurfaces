@@ -1,0 +1,21 @@
+===== 2026-12-16 13:44:06 | mode full | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s2_classical.py
+========================================================================
+ [CLASSICAL] Classical ML baselines (CPU)
+========================================================================
+[INFO]    PCA: 90 components keep 99.9904% variance (val reconstruction MSE 1.31e-06, the floor of every PCA-based model)
+[SKIP]    poly_ridge already fitted
+[SKIP]    knn already fitted
+[SKIP]    random_forest already fitted
+[SKIP]    extra_trees already fitted
+[SKIP]    gbrt already fitted
+[FIT]     gp: 2 setting(s), selected on validation MSE
+  |-- GP fitted on 4000 of 8800 training samples
+  |-- {'kernel': 'C*Matern52(ARD)+White', 'length_scale_min': 0.1} -> val MSE 3.064e-03 (1673.6s)
+C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Lib\site-packages\sklearn\gaussian_process\kernels.py:445: ConvergenceWarning: The optimal value found for dimension 3 of parameter k1__k2__length_scale is close to the specified lower bound 0.3. Decreasing the bound and calling fit again may find a better value.
+  warnings.warn(
+  |-- {'kernel': 'C*Matern52(ARD)+White', 'length_scale_min': 0.3} -> val MSE 3.312e-03 (1195.1s)
+[DONE]    gp: best {'kernel': 'C*Matern52(ARD)+White', 'length_scale_min': 0.1}, val MSE 3.064e-03
+[SKIP]    knn_lookup already fitted
+[SKIP]    rf_inverse already fitted
+[DONE]    classical stage finished
+===== exit code 0 after 2872s
