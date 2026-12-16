@@ -1,0 +1,13 @@
+{
+  "model": "poly_ridge",
+  "kind": "forward",
+  "best_params": {
+    "degree": 5,
+    "alpha": 0.01
+  },
+  "val_MSE": 0.00631163815768307,
+  "fit_seconds": 0.08252954483032227,
+  "predict_ms_per_sample_cpu": 0.005754636363648883,
+  "n_train_used": 8800,
+  "pca_components": 90
+}

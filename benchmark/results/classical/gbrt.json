@@ -1,0 +1,13 @@
+{
+  "model": "gbrt",
+  "kind": "forward",
+  "best_params": {
+    "learning_rate": 0.1,
+    "max_iter": 500
+  },
+  "val_MSE": 0.0042189567973409834,
+  "fit_seconds": 4.381025314331055,
+  "predict_ms_per_sample_cpu": 2.468090090909088,
+  "n_train_used": 8800,
+  "pca_components": 90
+}

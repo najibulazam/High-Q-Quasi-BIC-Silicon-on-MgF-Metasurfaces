@@ -1,0 +1,13 @@
+{
+  "model": "gp",
+  "kind": "forward",
+  "best_params": {
+    "kernel": "C*RBF(ARD)+White"
+  },
+  "val_MSE": 0.00883141469125156,
+  "fit_seconds": 404.0005395412445,
+  "predict_ms_per_sample_cpu": 0.09178700000006756,
+  "n_train_used": 4000,
+  "pca_components": 90,
+  "kernel": "0.992**2 * RBF(length_scale=[0.0171, 0.0171, 0.017, 0.016, 0.0173]) + WhiteKernel(noise_level=0.0163)"
+}

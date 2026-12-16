@@ -1,0 +1,6 @@
+{
+  "model": "knn_lookup",
+  "kind": "inverse",
+  "val_param_MSE_std": 0.9555169256332232,
+  "predict_ms_per_sample_cpu": 0.045000727272756856
+}

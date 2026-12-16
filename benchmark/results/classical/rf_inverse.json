@@ -1,0 +1,11 @@
+{
+  "model": "rf_inverse",
+  "kind": "inverse",
+  "best_params": {
+    "min_samples_leaf": 3,
+    "max_features": 0.6
+  },
+  "val_param_MSE_std": 0.4603077087266791,
+  "fit_seconds": 3.984860420227051,
+  "predict_ms_per_sample_cpu": 0.034120000000050575
+}

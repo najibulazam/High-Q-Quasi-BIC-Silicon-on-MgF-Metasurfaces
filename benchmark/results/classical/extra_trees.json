@@ -1,0 +1,13 @@
+{
+  "model": "extra_trees",
+  "kind": "forward",
+  "best_params": {
+    "min_samples_leaf": 1,
+    "max_features": 1.0
+  },
+  "val_MSE": 0.0028237320571578334,
+  "fit_seconds": 2.1474525928497314,
+  "predict_ms_per_sample_cpu": 0.05603063636365071,
+  "n_train_used": 8800,
+  "pca_components": 90
+}

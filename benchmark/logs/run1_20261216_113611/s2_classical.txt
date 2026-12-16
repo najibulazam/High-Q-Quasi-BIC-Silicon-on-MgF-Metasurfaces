@@ -1,0 +1,56 @@
+===== 2026-12-16 11:36:49 | mode full | C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\venv\Scripts\python.exe -u C:\Users\Lenovo\Desktop\High-Q-Quasi-BIC-Silicon-on-MgF-Metasurfaces\benchmark\s2_classical.py
+========================================================================
+ [CLASSICAL] Classical ML baselines (CPU)
+========================================================================
+[INFO]    PCA: 90 components keep 99.9904% variance (val reconstruction MSE 1.31e-06, the floor of every PCA-based model)
+[FIT]     poly_ridge: 12 setting(s), selected on validation MSE
+  |-- {'degree': 2, 'alpha': 1e-06} -> val MSE 7.541e-03 (0.0s)
+  |-- {'degree': 2, 'alpha': 0.0001} -> val MSE 7.541e-03 (0.0s)
+  |-- {'degree': 2, 'alpha': 0.01} -> val MSE 7.541e-03 (0.0s)
+  |-- {'degree': 3, 'alpha': 1e-06} -> val MSE 7.048e-03 (0.0s)
+  |-- {'degree': 3, 'alpha': 0.0001} -> val MSE 7.048e-03 (0.0s)
+  |-- {'degree': 3, 'alpha': 0.01} -> val MSE 7.048e-03 (0.0s)
+  |-- {'degree': 4, 'alpha': 1e-06} -> val MSE 6.658e-03 (0.0s)
+  |-- {'degree': 4, 'alpha': 0.0001} -> val MSE 6.658e-03 (0.0s)
+  |-- {'degree': 4, 'alpha': 0.01} -> val MSE 6.658e-03 (0.0s)
+  |-- {'degree': 5, 'alpha': 1e-06} -> val MSE 6.312e-03 (0.1s)
+  |-- {'degree': 5, 'alpha': 0.0001} -> val MSE 6.312e-03 (0.0s)
+  |-- {'degree': 5, 'alpha': 0.01} -> val MSE 6.312e-03 (0.1s)
+[DONE]    poly_ridge: best {'degree': 5, 'alpha': 0.01}, val MSE 6.312e-03
+[FIT]     knn: 5 setting(s), selected on validation MSE
+  |-- {'k': 1} -> val MSE 9.469e-03 (0.0s)
+  |-- {'k': 3} -> val MSE 6.369e-03 (0.0s)
+  |-- {'k': 5} -> val MSE 5.939e-03 (0.0s)
+  |-- {'k': 10} -> val MSE 5.748e-03 (0.0s)
+  |-- {'k': 20} -> val MSE 5.858e-03 (0.0s)
+[DONE]    knn: best {'k': 10}, val MSE 5.748e-03
+[FIT]     random_forest: 4 setting(s), selected on validation MSE
+  |-- {'min_samples_leaf': 1, 'max_features': 1.0} -> val MSE 2.840e-03 (2.1s)
+  |-- {'min_samples_leaf': 1, 'max_features': 0.6} -> val MSE 2.932e-03 (1.8s)
+  |-- {'min_samples_leaf': 3, 'max_features': 1.0} -> val MSE 2.993e-03 (1.6s)
+  |-- {'min_samples_leaf': 3, 'max_features': 0.6} -> val MSE 3.122e-03 (1.2s)
+[DONE]    random_forest: best {'min_samples_leaf': 1, 'max_features': 1.0}, val MSE 2.840e-03
+[FIT]     extra_trees: 4 setting(s), selected on validation MSE
+  |-- {'min_samples_leaf': 1, 'max_features': 1.0} -> val MSE 2.824e-03 (2.1s)
+  |-- {'min_samples_leaf': 1, 'max_features': 0.6} -> val MSE 3.067e-03 (1.9s)
+  |-- {'min_samples_leaf': 3, 'max_features': 1.0} -> val MSE 3.187e-03 (1.3s)
+  |-- {'min_samples_leaf': 3, 'max_features': 0.6} -> val MSE 3.593e-03 (1.0s)
+[DONE]    extra_trees: best {'min_samples_leaf': 1, 'max_features': 1.0}, val MSE 2.824e-03
+[FIT]     gbrt: 2 setting(s), selected on validation MSE
+  |-- {'learning_rate': 0.05, 'max_iter': 500} -> val MSE 4.252e-03 (9.6s)
+  |-- {'learning_rate': 0.1, 'max_iter': 500} -> val MSE 4.219e-03 (4.4s)
+[DONE]    gbrt: best {'learning_rate': 0.1, 'max_iter': 500}, val MSE 4.219e-03
+[FIT]     gp: 1 setting(s), selected on validation MSE
+  |-- GP fitted on 4000 of 8800 training samples
+  |-- {'kernel': 'C*RBF(ARD)+White'} -> val MSE 8.831e-03 (404.0s)
+[DONE]    gp: best {'kernel': 'C*RBF(ARD)+White'}, val MSE 8.831e-03
+[FIT]     knn_lookup: nearest training spectrum (Euclidean)
+[DONE]    knn_lookup: val geometry MSE 0.9555 (standardised units)
+[FIT]     rf_inverse: random forest on 90 PCA scores of the spectrum
+  |-- leaf 1, max_features 1.0 -> val geometry MSE 0.4696 (4.8s)
+  |-- leaf 1, max_features 0.6 -> val geometry MSE 0.4624 (4.6s)
+  |-- leaf 3, max_features 1.0 -> val geometry MSE 0.4664 (6.6s)
+  |-- leaf 3, max_features 0.6 -> val geometry MSE 0.4603 (4.0s)
+[DONE]    rf_inverse: best {'min_samples_leaf': 3, 'max_features': 0.6}, val geometry MSE 0.4603
+[DONE]    classical stage finished
+===== exit code 0 after 464s

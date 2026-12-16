@@ -1,0 +1,12 @@
+{
+  "model": "knn",
+  "kind": "forward",
+  "best_params": {
+    "k": 10
+  },
+  "val_MSE": 0.005748179000686466,
+  "fit_seconds": 0.004488229751586914,
+  "predict_ms_per_sample_cpu": 0.014152454545446537,
+  "n_train_used": 8800,
+  "pca_components": 90
+}

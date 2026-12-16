@@ -1,0 +1,13 @@
+{
+  "model": "random_forest",
+  "kind": "forward",
+  "best_params": {
+    "min_samples_leaf": 1,
+    "max_features": 1.0
+  },
+  "val_MSE": 0.0028396667972482924,
+  "fit_seconds": 2.0671463012695312,
+  "predict_ms_per_sample_cpu": 0.05594081818181642,
+  "n_train_used": 8800,
+  "pca_components": 90
+}
